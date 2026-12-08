@@ -10,8 +10,9 @@
 
 - **목적**: 국내외 중고차 산업의 정량·정성 데이터를 자동으로 수집 → 정규화 → 검증 → 저장 → 비교 → 해석하여, 케이카 서비스 기획자가 **근거가 연결된** 개선·신규 사업 기획안을 도출하도록 지원하는 BI 플랫폼 + 런타임 LLM 역할 시스템.
 - **설계서**: `AUTO_BI_MASTER_PLAN.md` (v0.1 초안, 2026-12-08)
+- **성격**: **개인 토이 프로젝트**다. 회사 업무가 아니며 케이카 내부 데이터·시스템과 연동하지 않는다. 사내 법무·보안·승인 절차는 해당 없음이다(설계서 §5, v0.1.3). **단, 외부 사이트의 이용약관·robots.txt 준수 규칙은 그대로 유지한다.**
 - **현재 Phase**: **Phase 0 (준비 및 실사) + Phase 1 첫 단계(기반)** — 폴더 구조, `config/*.yaml`, uv 프로젝트, DB 스키마(Alembic 0001), `.env.example`까지 완료. 수집기·LLM 역할·화면은 아직 없다. 모든 소스는 `status: unverified`.
-  - Phase 0 완료 기준: Phase 1 소스 전부 `status: verified`, 법무·보안 검토 요청 접수, ADR 3건 이상(스택·프론트·LLM 정책) (§4.1)
+  - Phase 0 완료 기준: Phase 1 소스 전부 `status: verified`, ADR 3건 이상(스택·프론트·LLM 정책) (§4.1)
   - 이후: Phase 1 MVP(공시·통계·뉴스·서비스 변경·일간/주간 보고서) → 2 분석 고도화 → 3 기획 자동화 → 4 플랫폼 확장
 - **비목표**: 케이카 내부 데이터 분석(Phase 4 이후 검토), 초 단위 실시간 시세, 접근 제한 우회 수집.
 - **대상 기업(Phase 1)**: 케이카·엔카·KB차차차·헤이딜러·당근 중고차. 기업 목록은 `config/companies.yaml`이 기준이다.
@@ -23,7 +24,7 @@
 1. **확인되지 않은 수치를 만들지 않는다.** 수치는 출처·기간·정의·데이터 성격(`official`/`third_party`/`observed`/`estimated`)이 있어야 한다. 없으면 저장 단계에서 거부(rejected). 수집 불가 데이터는 값을 채우지 않고 `availability_status`(`not_disclosed` 등)로 기록한다.
 2. **수치 계산은 항상 코드로.** 단위 변환, 기간 정규화, 성장률·점유율 계산은 코드. LLM은 수치를 새로 쓰거나 계산하지 않는다.
 3. **약관·접근 제한을 우회하지 않는다.** `tos_status == allowed`이고 `robots_checked_at`이 유효한 소스만 자동 수집한다. 로그인·CAPTCHA·차단(403/429 연속) 감지 시 해당 소스를 `paused`로 전환하고 우회를 시도하지 않는다. `status: unverified`인 소스는 자동 수집하지 않는다.
-4. **외부 LLM에 내부 기밀을 보내지 않는다.** 외부 LLM 입력은 공개 데이터로 한정하고, 모든 호출 전에 `egress_filter`를 통과시킨다. 사내 문서 경로·내부 키워드·개인정보 패턴은 차단한다.
+4. **외부 LLM에 비밀값·개인정보를 보내지 않는다.** 외부 LLM 입력은 공개 데이터로 한정하고, 모든 호출 전에 `egress_filter`를 통과시킨다. API 키·토큰 패턴과 개인정보 패턴은 차단한다. (개인 프로젝트라 사내 보안 정책·내부 키워드 사전은 해당 없음)
 5. **매물 삭제 ≠ 판매.** `delisted`(노출 종료), `active_listings`(등록 매물 수)를 `units_sold`로 매핑하지 않는다(V-013). 일부 리뷰를 전체 고객 의견으로 일반화하지 않는다.
 6. **사실 / 분석 / 가설 / 제안을 분리한다.** 인사이트는 `facts` / `analysis` / `hypotheses`로, 제안은 `planning_proposal`로 필드를 나눈다. KPI 목표치는 "가설" 표기, 매출 확정 서술 금지.
 7. **코드가 먼저, LLM은 판단만.** 수집·계산·중복 제거·저장·스케줄링은 코드. LLM은 비정형 해석과 기획 판단에만 쓴다.
@@ -31,7 +32,7 @@
 9. **observation은 append-only.** UPDATE 금지, 새 version 추가 + 이전 레코드 `superseded`.
 10. **비밀값을 코드·YAML·로그·프롬프트에 넣지 않는다.**
 11. **개인정보**: 리뷰 작성자명·ID는 수집하지 않고, 본문 내 연락처·차량번호는 마스킹 후 저장한다(V-014).
-12. **저작권**: 뉴스는 제목·URL·발행일·자체 요약만 저장. 원문 전문은 TTL 임시 캐시만 허용 [확인 필요: 법무 기준].
+12. **저작권**: 뉴스는 제목·URL·발행일·자체 요약만 저장. 원문 전문은 TTL 임시 캐시만 허용. (개인 프로젝트라 사내 법무 기준은 없지만 이 보수적 기본값은 유지한다.)
 
 ---
 
@@ -135,7 +136,7 @@ docs/              sources/(소스 실사 기록), decisions/(ADR), runbooks/
 1. **실사 체크리스트** → `docs/sources/<source_id>.md` 작성: 제공 데이터, API 문서 링크, 이용약관 요약, robots.txt 확인일, 호출 한도, 갱신 주기, 비용, **미확인 항목**, 확인일.
 2. **`config/sources.yaml` 등록**: `status`(`unverified` → `verified`), `tos_status`, `robots_checked_at`, `rate_limit`, 식별 가능한 User-Agent, 신뢰 등급. 확인되지 않으면 `unverified` 유지 + 자동 수집 금지.
 3. **구현 필수 4종**: 수집기(`fetch`/`parse`/`healthcheck` 공통 인터페이스) · 파서 · 원본 샘플 픽스처(`tests/fixtures/`) · 테스트.
-4. 법무 승인이 필요한 소스(매물 관측 `collectors/web/listings`, 앱 리뷰, 뉴스 저장 등)는 **승인 전 활성화 금지**.
+4. 사이트 약관·robots 확인이 필요한 소스(매물 관측 `collectors/web/listings`, 앱 리뷰, 경쟁사 서비스 페이지 등)는 **약관이 수집을 허용하고 `robots_checked_at` 을 기록하기 전에는 활성화 금지**(`tos_status: allowed` 가 아니면 자동 수집 안 함). 법무 승인 절차는 없다.
 5. 소스 우선순위·Tier는 설계서 §1.9를 따른다.
 
 ---
@@ -171,11 +172,11 @@ docs/              sources/(소스 실사 기록), decisions/(ADR), runbooks/
 
 ## 8. Coding Standards
 
-- **언어/도구**: Python 3.12+, `uv`(패키지·잠금), Pydantic v2 + JSON Schema(레코드·LLM 출력 스키마 공통화), httpx, Playwright(캡처), PostgreSQL 16(+pgvector), FastAPI, Prefect(또는 초기 cron + `run` 테이블). 사내 표준 스택이 있으면 우선 [확인 필요: Q10]. 프론트는 Phase 1 BI 도구 vs 맞춤 개발 미결정 [옵션: Q11].
+- **언어/도구**: Python 3.12+, `uv`(패키지·잠금), Pydantic v2 + JSON Schema(레코드·LLM 출력 스키마 공통화), httpx, Playwright(캡처), PostgreSQL 16(+pgvector), FastAPI, Prefect(또는 초기 cron + `run` 테이블). 프론트는 Phase 1 BI 도구 vs 맞춤 개발 미결정 [옵션: Q11].
 - **타입**: 모든 공개 함수에 타입 힌트. 레코드·payload는 Pydantic 모델로 정의하고 dict 직접 전달을 피한다.
 - **에러 처리**: 에러 코드 체계 `NET_*`, `RATE_*`, `ACCESS_*`, `PARSE_*`, `VALID_*`, `LLM_*`, `BUDGET_*`, `INFRA_*`. 예외를 삼키지 않는다. 부분 실패는 허용하되 상태(`completed_with_warnings`)와 알림에 반영한다. 파서 실패는 값을 추측하지 말고 `PARSE_*`로 기록한다.
 - **로깅**: JSON Lines. 공통 필드 `run_id`, `task_id`, `source_id`, `company_id`, `stage`, `level`, `duration_ms`, `error_code`. 키·토큰 패턴은 자동 마스킹.
-- **비밀정보**: `.env`(git 제외, 로컬) / 시크릿 관리 서비스(운영). `.env.example`에는 키 이름만(`DATABASE_URL`, `OBJECT_STORAGE_*`, `LLM_API_KEY`, `OPENDART_API_KEY`, `KOSIS_API_KEY`, `DATA_GO_KR_API_KEY`, `NAVER_CLIENT_ID/SECRET`, `NOTIFY_*`, `SSO_*`, `LLM_MONTHLY_BUDGET` 등). 값을 커밋하지 않는다.
+- **비밀정보**: `.env`(git 제외, 로컬) / 배포 환경의 시크릿 저장소. `.env.example`에는 키 이름만(`DATABASE_URL`, `OBJECT_STORAGE_*`, `LLM_API_KEY`, `OPENDART_API_KEY`, `KOSIS_API_KEY`, `DATA_GO_KR_API_KEY`, `NAVER_CLIENT_ID/SECRET`, `NOTIFY_*`, `SSO_*`, `LLM_MONTHLY_BUDGET` 등). 값을 커밋하지 않는다.
 - **설정 우선**: 기업·소스·지표·주기·페이지·모델 등급은 YAML. 코드에 상수로 박지 않는다.
 - **재현성**: 수집 원본은 Object Storage에 보관(저작권 콘텐츠는 TTL 후 삭제), 파서·규칙 변경 시 `scripts/reprocess`로 새 version 기록.
 - **결정 기록**: 주요 아키텍처 결정은 `docs/decisions/`에 ADR로 남긴다.
@@ -253,24 +254,24 @@ uv run python -m autobi.llm_eval --role <role>  # LLM 골든셋 평가 (API 비�
 
 ## 12. Open Questions
 
-설계서 §5의 미확정 사항이다. 해당 항목에 걸린 구현은 **가정으로 진행하되 가정임을 코드·문서에 표시**하고, 결과가 나오면 설계서와 이 파일을 갱신한다.
+설계서 §5의 미확정 사항이다. Q5·Q6·Q10·Q15 는 개인 프로젝트라 **해당 없음**으로 정리했다. 해당 항목에 걸린 구현은 **가정으로 진행하되 가정임을 코드·문서에 표시**하고, 결과가 나오면 설계서와 이 파일을 갱신한다.
 
 | # | 항목 | 유형 | Phase |
 |---|---|---|---|
 | Q1 | OpenDART·KOSIS·공공데이터포털·통계누리·데이터랩 제공 범위·호출 한도·갱신 시점 | 확인 필요 | 1 |
-| Q2 | 경쟁사 사이트 robots.txt·약관상 서비스 페이지 관측·캡처 허용 여부 | 확인 필요(법무) | 1~2 |
-| Q3 | 매물 데이터 관측 허용 범위 | 확인 필요(법무) | 2 |
-| Q4 | 앱 리뷰 수집 공식 경로·약관 범위 | 확인 필요 | 2 |
-| Q5 | 뉴스 원문 임시 저장(TTL)·요약 게시의 사내 저작권 기준 | 확인 필요(법무) | 1 |
-| Q6 | 외부 LLM API 사내 보안 정책·데이터 보관 조건 | 확인 필요(보안) | 0 |
+| Q2 | 경쟁사 사이트 robots.txt·약관상 서비스 페이지 관측·캡처 허용 여부 | 확인 필요(약관·robots 준수 유지) | 1~2 |
+| Q3 | 매물 데이터 관측 허용 범위 (사이트 약관 기준, 확인 전 `forbidden`) | 확인 필요(약관) | 2 |
+| Q4 | 앱 리뷰 수집 공식 경로·약관 범위 | 확인 필요(약관) | 2 |
+| Q5 | ~~뉴스 원문 임시 저장·요약 게시의 사내 저작권 기준~~ | **해당 없음** | 1 |
+| Q6 | ~~외부 LLM API 사내 보안 정책·데이터 보관 조건~~ | **해당 없음** | 0 |
 | Q7 | 비상장 경쟁사 감사보고서·KB차차차/당근 실적 분리 공시 여부 | 확인 필요 | 1 |
 | Q8 | 이전등록 통계의 사업자 거래 포함 범위 등 점유율 분모 정의 | 확인 필요 | 1 |
 | Q9 | 유료 데이터(모바일인덱스·와이즈앱·Similarweb) 계약·예산 | 의사결정 | 2 |
-| Q10 | 사내 표준 인프라·SSO·메신저 | 확인 필요 | 0 |
+| Q10 | ~~사내 표준 인프라·SSO·메신저~~ | **해당 없음** | 0 |
 | Q11 | MVP 프론트엔드 방식(BI 도구 vs 맞춤 개발) | 의사결정 | 0 |
 | Q12 | 우선순위 산식, 기획 제안 평가 기준 | 의사결정 | 3 |
 | Q13 | 월 LLM·인프라 예산 상한 | 의사결정 | 0 |
 | Q14 | 보고서 수신자·발송 시각·경영진 보고서 형식 | 의사결정 | 1 |
-| Q15 | 케이카 내부 데이터 연동 여부·방식 | 의사결정 | 4 |
+| Q15 | ~~케이카 내부 데이터 연동 여부·방식~~ | **해당 없음** | 4 |
 
 전체 표(담당 제안 포함)는 설계서 **§5 가정 및 추가 검토 항목**을 참조한다.
