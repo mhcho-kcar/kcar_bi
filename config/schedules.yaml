@@ -1,0 +1,52 @@
+# 실행 주기 (설계서 §2.11.1, §3.16). cron은 한국 시간(Asia/Seoul) 기준 예시값이며 [가정]이다.
+# 정확한 시각은 소스 응답 지연과 보고서 수신 희망 시각(Q14)에 맞춰 운영 중 조정한다.
+# 모든 LLM 단계는 "직전 run 이후 변경된 입력"이 있을 때만 실행한다. (CLAUDE.md Golden Rule 8)
+# tasks[] 이름은 설계서 §3.6.1 의 모듈에 대응한다. (구현 전이므로 이름만 예약)
+# 실제 수집 여부는 sources.yaml 의 status/tos_status 가 결정한다. (여기서 켜도 unverified 소스는 실행되지 않는다)
+
+timezone: Asia/Seoul
+
+schedules:
+  - run_type: daily
+    cron: "40 5 * * *"                # 05:40 수집 시작 [가정]
+    tasks: [collect_press_release, collect_news, collect_service_pages, process, detect_changes]
+    llm_roles: [intel-analyst, report-writer]
+    report_template: daily
+    report_send_at: "08:10"           # [가정] Q14
+
+  - run_type: weekly
+    cron: "20 6 * * 1"                # 매주 월 06:20 [가정]
+    tasks: [collect_naver_datalab, process, detect_changes]
+    llm_roles: [intel-analyst, report-writer]
+    report_template: weekly           # Phase 2 이후 기능 매트릭스·VOC 등 확장
+    note: Phase 1은 일부 작업만 (설계서 §2.11.1)
+
+  - run_type: monthly
+    trigger: release_watch            # 공공 통계 발표 확인 후 (이벤트 기반)
+    tasks: [collect_market_stats, process, compute_metrics, detect_changes]
+    llm_roles: [intel-analyst, report-writer]
+    report_template: monthly
+
+  - run_type: disclosure_watch
+    cron: ["20 9 * * *", "20 18 * * *"]   # 매일 2회 [가정]
+    tasks: [check_opendart_disclosures]
+    llm_roles: []
+    on_found: quarterly               # 대상 기업 공시 발견 시 서브플로우 트리거
+
+  - run_type: release_watch
+    cron: "0 7 * * *"                 # [가정] 발표 여부 확인용 (통계 발표 일정 고정 아님)
+    tasks: [check_stat_releases]
+    llm_roles: []
+    on_found: monthly
+
+  - run_type: quarterly
+    trigger: disclosure_watch         # 이벤트 기반
+    tasks: [collect_dart, collect_ir, extract_financials, process, compute_metrics, detect_changes]
+    llm_roles: [intel-analyst, orchestrator-supervisor, report-writer]
+    report_template: quarterly
+
+  - run_type: adhoc
+    trigger: user_request             # 사용자 요청, 즉시 (§2.4.3)
+    tasks: []                         # orchestrator-supervisor 가 템플릿 쿼리로 계획 (J8)
+    llm_roles: [orchestrator-supervisor, intel-analyst, report-writer]
+    report_template: adhoc

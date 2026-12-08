@@ -1,0 +1,40 @@
+# 지표 정의 (설계서 §1.4.2, §1.7, §2.8.2, §3.16). Phase 1 도메인(corp_perf, market)만 포함한다.
+# 값 규칙:
+#   allowed_range    : [min, max] 또는 null. 근거 있는 범위(예: 비율 0~100)만 채운다. (V-006)
+#   change_threshold : 전기 대비 급변 임계치(V-007). 근거가 없으므로 전부 null, 운영 중 실측 후 확정 [가정]
+#   comparable_group : 같은 그룹 및 같은 definition_id끼리만 비교한다. (V-010)
+#   requires         : 저장 전 반드시 함께 있어야 하는 정의 필드. (예: V-012)
+#   period_types     : month | quarter | year | cumulative | point
+#   applies_to_models: 해당 지표가 의미 있는 business_model. 비어 있으면 모두.
+# 기업이 발표한 지표 정의 원문은 DB의 metric_definition에 기록한다. (여기에는 지표 틀만 둔다)
+
+units_allowed:
+  currency: [KRW]               # 억/백만 등 배수는 수집 시 KRW 원 단위로 정규화 (V-003)
+  count: [count]
+  ratio: [percent]
+  index: [index]
+
+metrics:
+  # ---------------- corp_perf: 기업 실적 ----------------
+  - {metric_id: revenue,            domain: corp_perf, name_ko: 매출액,       unit: KRW,     period_types: [quarter, year], allowed_range: null, change_threshold: null, comparable_group: financial_statement, requires: []}
+  - {metric_id: operating_income,   domain: corp_perf, name_ko: 영업이익,     unit: KRW,     period_types: [quarter, year], allowed_range: null, change_threshold: null, comparable_group: financial_statement, requires: []}
+  - {metric_id: net_income,         domain: corp_perf, name_ko: 당기순이익,   unit: KRW,     period_types: [quarter, year], allowed_range: null, change_threshold: null, comparable_group: financial_statement, requires: []}
+  - {metric_id: opm,                domain: corp_perf, name_ko: 영업이익률,   unit: percent, period_types: [quarter, year], allowed_range: null, change_threshold: null, comparable_group: financial_ratio,     requires: [], derived_from: [operating_income, revenue]}   # V-008 산술 정합성 대상
+  - {metric_id: units_sold,         domain: corp_perf, name_ko: 판매대수,     unit: count,   period_types: [month, quarter, year], allowed_range: [0, null], change_threshold: null, comparable_group: owned_vehicle_sales, applies_to_models: [direct_sales], requires: []}   # 소유 차량 판매만. 매물 삭제로 대체 금지 (V-013)
+  - {metric_id: units_purchased,    domain: corp_perf, name_ko: 매입대수,     unit: count,   period_types: [month, quarter, year], allowed_range: [0, null], change_threshold: null, comparable_group: vehicle_purchase,    requires: []}
+  - {metric_id: units_traded,       domain: corp_perf, name_ko: 거래대수,     unit: count,   period_types: [month, quarter, year], allowed_range: [0, null], change_threshold: null, comparable_group: platform_transaction, requires: []}   # 기업별 정의가 다르므로 definition_id 별 분리
+  - {metric_id: auction_units,      domain: corp_perf, name_ko: 경매 거래대수, unit: count,   period_types: [month, quarter, year], allowed_range: [0, null], change_threshold: null, comparable_group: auction_transaction, applies_to_models: [auction], requires: []}
+  - {metric_id: online_sales_ratio, domain: corp_perf, name_ko: 온라인 판매 비중, unit: percent, period_types: [quarter, year], allowed_range: [0, 100], change_threshold: null, comparable_group: ratio_company_defined, requires: []}
+  - {metric_id: cumulative_users,   domain: corp_perf, name_ko: 누적 가입자수, unit: count,   period_types: [cumulative], allowed_range: [0, null], change_threshold: null, comparable_group: user_base, requires: []}   # 누적 지표는 기간 지표 슬롯 금지 (V-005)
+  - {metric_id: yoy,                domain: corp_perf, name_ko: 전년동기 대비 증감률, unit: percent, period_types: [quarter, year, month], allowed_range: null, change_threshold: null, comparable_group: growth_rate, requires: [], derived: true}   # 코드(processing/metrics)가 계산
+  - {metric_id: qoq,                domain: corp_perf, name_ko: 전분기 대비 증감률, unit: percent, period_types: [quarter], allowed_range: null, change_threshold: null, comparable_group: growth_rate, requires: [], derived: true}
+  - {metric_id: market_share,       domain: corp_perf, name_ko: 시장점유율,   unit: percent, period_types: [month, quarter, year], allowed_range: [0, 100], change_threshold: null, comparable_group: market_share_defined, requires: [numerator_def, denominator_def], derived: true}   # V-012
+
+  # ---------------- market: 중고차 시장 ----------------
+  - {metric_id: transfer_registrations, domain: market, name_ko: 이전등록 대수, unit: count, period_types: [month, quarter, year], allowed_range: [0, null], change_threshold: null, comparable_group: official_registration, requires: []}   # 사업자 간 이전 포함 여부를 정의에 명시 [확인 필요: Q8]
+  - {metric_id: market_size,        domain: market, name_ko: 시장 규모,      unit: KRW,   period_types: [year], allowed_range: [0, null], change_threshold: null, comparable_group: market_size_defined, requires: []}
+  - {metric_id: maker_share,        domain: market, name_ko: 제조사별 점유율, unit: percent, period_types: [month, quarter, year], allowed_range: [0, 100], change_threshold: null, comparable_group: maker_share_defined, requires: [numerator_def, denominator_def]}
+  - {metric_id: import_ratio,       domain: market, name_ko: 수입차 비중,    unit: percent, period_types: [month, quarter, year], allowed_range: [0, 100], change_threshold: null, comparable_group: import_ratio_defined, requires: []}
+  - {metric_id: ev_hybrid_volume,   domain: market, name_ko: 전기·하이브리드 거래량, unit: count, period_types: [month, quarter, year], allowed_range: [0, null], change_threshold: null, comparable_group: powertrain_volume, requires: []}
+  - {metric_id: regional_volume,    domain: market, name_ko: 지역별 거래량,   unit: count,   period_types: [month, quarter, year], allowed_range: [0, null], change_threshold: null, comparable_group: regional_volume, requires: []}
+  - {metric_id: price_index,        domain: market, name_ko: 중고차 가격지수, unit: index,   period_types: [month], allowed_range: null, change_threshold: null, comparable_group: price_index_defined, requires: []}   # 발표 기관별 기준시점이 다름 — definition_id 로 분리
