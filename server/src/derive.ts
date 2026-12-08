@@ -22,8 +22,8 @@ function yoy(obs: Observation[], companyId: string, metricId: string, period: st
   const cur = find(obs, companyId, metricId, period)
   const prev = find(obs, companyId, metricId, prevPeriod)
   const inputs = [prev, cur].filter((o): o is Observation => !!o).map(toInput)
-  if (!cur || cur.value === null) return { ...base, value: null, reason: `${period}년 값 미수집`, inputs }
-  if (!prev || prev.value === null) return { ...base, value: null, reason: `전년(${prevPeriod}) 값 미수집`, inputs }
+  if (!cur || cur.value === null) return { ...base, value: null, reason: `${period}년 값 미공개`, inputs }
+  if (!prev || prev.value === null) return { ...base, value: null, reason: `전년(${prevPeriod}) 값 미공개`, inputs }
   if (prev.value <= 0) return { ...base, value: null, reason: '전년 값이 0 이하여서 증감률 계산 불가', inputs }
   return { ...base, value: ((cur.value - prev.value) / prev.value) * 100, inputs }
 }
@@ -33,8 +33,8 @@ function margin(obs: Observation[], companyId: string, period: string): Derived 
   const rev = find(obs, companyId, 'revenue', period)
   const oi = find(obs, companyId, 'operating_income', period)
   const inputs = [rev, oi].filter((o): o is Observation => !!o).map(toInput)
-  if (!rev || rev.value === null) return { ...base, value: null, reason: '매출액 미수집', inputs }
-  if (!oi || oi.value === null) return { ...base, value: null, reason: '영업이익 미수집', inputs }
+  if (!rev || rev.value === null) return { ...base, value: null, reason: '매출액 미공개', inputs }
+  if (!oi || oi.value === null) return { ...base, value: null, reason: '영업이익 미공개', inputs }
   if (rev.value <= 0) return { ...base, value: null, reason: '매출액이 0 이하여서 계산 불가', inputs }
   return { ...base, value: (oi.value / rev.value) * 100, inputs }
 }
