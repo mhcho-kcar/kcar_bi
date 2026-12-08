@@ -21,40 +21,44 @@ import SampleBanner from '@/components/SampleBanner.vue'
 </template>
 
 <style scoped lang="scss">
-@use '@/styles/variables' as *;
+@use '@/styles/tokens' as *;
 
 .app-header {
-  background: $color-surface;
-  border-bottom: 1px solid $color-border;
+  background: $color-bg-surface;
+  border-bottom: 1px solid $color-border-default;
 
   .inner {
     display: flex;
     align-items: center;
-    gap: 32px;
+    gap: $space-8;
     max-width: $content-width;
     margin: 0 auto;
-    padding: 0 $gap;
-    height: 56px;
+    padding: 0 $space-4;
+    height: $header-height;
   }
 
   .brand {
-    font-size: 16px;
+    font-size: $font-size-h3;
   }
 
   nav {
     display: flex;
-    gap: 20px;
+    gap: $space-5;
 
     a {
-      color: $color-muted;
+      color: $color-text-muted;
       text-decoration: none;
       padding: 18px 0;
       border-bottom: 2px solid transparent;
 
+      &:hover {
+        color: $color-text-default;
+      }
+
       &.router-link-active {
-        color: $color-text;
-        border-bottom-color: $color-primary;
-        font-weight: 600;
+        color: $color-text-default;
+        border-bottom-color: $color-action-primary;
+        font-weight: $font-weight-semibold;
       }
     }
   }
@@ -63,6 +67,6 @@ import SampleBanner from '@/components/SampleBanner.vue'
 .app-main {
   max-width: $content-width;
   margin: 0 auto;
-  padding: 24px $gap 48px;
+  padding: $space-6 $space-4 $space-12;
 }
 </style>

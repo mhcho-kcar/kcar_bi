@@ -63,20 +63,20 @@ const options: ChartOptions<'line'> = {
 </template>
 
 <style scoped lang="scss">
-@use '@/styles/variables' as *;
+@use '@/styles/tokens' as *;
 
 .panel {
-  margin-bottom: $gap;
+  margin-bottom: $space-4;
 
   h3 {
     margin: 0;
-    font-size: 15px;
+    font-size: $font-size-h3;
   }
 
   .def {
-    margin: 2px 0 8px;
-    font-size: 12px;
-    color: $color-muted;
+    margin: $space-1 0 $space-2;
+    font-size: $font-size-caption;
+    color: $color-text-muted;
   }
 
   .box {
@@ -84,10 +84,10 @@ const options: ChartOptions<'line'> = {
   }
 
   .src {
-    margin: 6px 0 0;
-    padding-left: 18px;
-    font-size: 12px;
-    color: $color-muted;
+    margin: $space-2 0 0;
+    padding-left: $space-5;
+    font-size: $font-size-caption;
+    color: $color-text-muted;
   }
 }
 </style>

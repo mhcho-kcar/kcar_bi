@@ -14,11 +14,13 @@ defineProps<{ items: TimelineItem[]; nameOf: (companyId: string) => string }>()
 </template>
 
 <style scoped lang="scss">
+@use '@/styles/tokens' as *;
+
 .news-list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 12px;
+  gap: $space-3;
 }
 </style>

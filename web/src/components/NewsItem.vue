@@ -37,63 +37,63 @@ const accent = computed(() => COMPANY_COLORS[props.item.companyId] ?? COMPANY_CO
 </template>
 
 <style scoped lang="scss">
-@use '@/styles/variables' as *;
+@use '@/styles/tokens' as *;
 
 .news-item {
-  background: $color-surface;
-  border: 1px solid $color-border;
+  background: $color-bg-surface;
+  border: 1px solid $color-border-default;
   border-left: 4px solid var(--accent);
-  border-radius: $radius;
-  padding: 14px 16px;
+  border-radius: $radius-md;
+  padding: $space-3 $space-4;
 }
 
 .head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  color: $color-muted;
+  gap: $space-2;
+  font-size: $font-size-caption;
+  color: $color-text-muted;
 }
 
 .tag {
-  padding: 1px 8px;
-  border-radius: 10px;
+  padding: 1px $space-2;
+  border-radius: $radius-pill;
 
   &.is-company {
     background: var(--accent);
-    color: $color-surface;
+    color: $color-text-on-company;
   }
 
   &.is-cat {
-    background: $color-bg;
-    color: $color-muted;
-    border: 1px solid $color-border;
+    background: $color-bg-page;
+    color: $color-text-muted;
+    border: 1px solid $color-border-default;
   }
 }
 
 h2 {
-  margin: 8px 0 4px;
-  font-size: 16px;
-  line-height: 1.4;
+  margin: $space-2 0 $space-1;
+  font-size: $font-size-h3;
+  line-height: $line-height-h3;
 
   a {
-    color: $color-text;
+    color: $color-text-default;
     text-decoration: none;
 
     &:hover {
-      color: $color-primary;
+      color: $color-text-link;
       text-decoration: underline;
     }
   }
 }
 
 .summary {
-  margin: 0 0 6px;
-  color: $color-text;
+  margin: 0 0 $space-2;
+  color: $color-text-default;
 }
 
 .meta {
-  color: $color-muted;
+  color: $color-text-muted;
 }
 </style>

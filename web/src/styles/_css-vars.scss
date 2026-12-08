@@ -1,0 +1,197 @@
+// _tokens.scss 에서 생성되는 CSS 커스텀 프로퍼티. main.scss 에서만 한 번 로드한다(컴포넌트마다 중복 방지).
+@use './tokens' as *;
+
+:root {
+  // Primitives: neutral
+  --color-neutral-0: #{$color-neutral-0};
+  --color-neutral-50: #{$color-neutral-50};
+  --color-neutral-100: #{$color-neutral-100};
+  --color-neutral-200: #{$color-neutral-200};
+  --color-neutral-300: #{$color-neutral-300};
+  --color-neutral-400: #{$color-neutral-400};
+  --color-neutral-500: #{$color-neutral-500};
+  --color-neutral-600: #{$color-neutral-600};
+  --color-neutral-700: #{$color-neutral-700};
+  --color-neutral-800: #{$color-neutral-800};
+  --color-neutral-900: #{$color-neutral-900};
+  // Primitives: primary (brand blue)
+  --color-primary-50: #{$color-primary-50};
+  --color-primary-100: #{$color-primary-100};
+  --color-primary-200: #{$color-primary-200};
+  --color-primary-300: #{$color-primary-300};
+  --color-primary-400: #{$color-primary-400};
+  --color-primary-500: #{$color-primary-500};
+  --color-primary-600: #{$color-primary-600};
+  --color-primary-700: #{$color-primary-700};
+  --color-primary-800: #{$color-primary-800};
+  // Primitives: success / warn / danger / info / accent
+  --color-success-50: #{$color-success-50};
+  --color-success-200: #{$color-success-200};
+  --color-success-500: #{$color-success-500};
+  --color-success-700: #{$color-success-700};
+  --color-warn-50: #{$color-warn-50};
+  --color-warn-200: #{$color-warn-200};
+  --color-warn-500: #{$color-warn-500};
+  --color-warn-700: #{$color-warn-700};
+  --color-danger-50: #{$color-danger-50};
+  --color-danger-200: #{$color-danger-200};
+  --color-danger-500: #{$color-danger-500};
+  --color-danger-700: #{$color-danger-700};
+  --color-info-50: #{$color-info-50};
+  --color-info-200: #{$color-info-200};
+  --color-info-500: #{$color-info-500};
+  --color-info-700: #{$color-info-700};
+  --color-accent-50: #{$color-accent-50};
+  --color-accent-200: #{$color-accent-200};
+  --color-accent-500: #{$color-accent-500};
+  --color-accent-700: #{$color-accent-700};
+  // Semantic: background
+  --color-bg-page: #{$color-bg-page};
+  --color-bg-surface: #{$color-bg-surface};
+  --color-bg-subtle: #{$color-bg-subtle};
+  --color-bg-selected: #{$color-bg-selected};
+  --color-bg-overlay: #{$color-bg-overlay};
+  // Semantic: text
+  --color-text-default: #{$color-text-default};
+  --color-text-muted: #{$color-text-muted};
+  --color-text-subtle: #{$color-text-subtle};
+  --color-text-disabled: #{$color-text-disabled};
+  --color-text-link: #{$color-text-link};
+  --color-text-link-hover: #{$color-text-link-hover};
+  --color-text-on-primary: #{$color-text-on-primary};
+  --color-text-on-company: #{$color-text-on-company};
+  --color-text-danger: #{$color-text-danger};
+  // Semantic: border
+  --color-border-default: #{$color-border-default};
+  --color-border-strong: #{$color-border-strong};
+  --color-border-subtle: #{$color-border-subtle};
+  --color-border-focus: #{$color-border-focus};
+  // Semantic: action
+  --color-action-primary: #{$color-action-primary};
+  --color-action-primary-hover: #{$color-action-primary-hover};
+  --color-action-primary-active: #{$color-action-primary-active};
+  --color-action-primary-subtle: #{$color-action-primary-subtle};
+  // Semantic: status (bg / border / text / solid)
+  --color-success-bg: #{$color-success-bg};
+  --color-success-border: #{$color-success-border};
+  --color-success-text: #{$color-success-text};
+  --color-success-solid: #{$color-success-solid};
+  --color-warn-bg: #{$color-warn-bg};
+  --color-warn-border: #{$color-warn-border};
+  --color-warn-text: #{$color-warn-text};
+  --color-warn-solid: #{$color-warn-solid};
+  --color-danger-bg: #{$color-danger-bg};
+  --color-danger-border: #{$color-danger-border};
+  --color-danger-text: #{$color-danger-text};
+  --color-danger-solid: #{$color-danger-solid};
+  --color-info-bg: #{$color-info-bg};
+  --color-info-border: #{$color-info-border};
+  --color-info-text: #{$color-info-text};
+  --color-info-solid: #{$color-info-solid};
+  // Semantic: data nature (NatureBadge)
+  --color-nature-official-bg: #{$color-nature-official-bg};
+  --color-nature-official-border: #{$color-nature-official-border};
+  --color-nature-official-text: #{$color-nature-official-text};
+  --color-nature-third-party-bg: #{$color-nature-third-party-bg};
+  --color-nature-third-party-border: #{$color-nature-third-party-border};
+  --color-nature-third-party-text: #{$color-nature-third-party-text};
+  --color-nature-estimate-bg: #{$color-nature-estimate-bg};
+  --color-nature-estimate-border: #{$color-nature-estimate-border};
+  --color-nature-estimate-text: #{$color-nature-estimate-text};
+  --color-nature-observed-bg: #{$color-nature-observed-bg};
+  --color-nature-observed-border: #{$color-nature-observed-border};
+  --color-nature-observed-text: #{$color-nature-observed-text};
+  --color-nature-sample-bg: #{$color-nature-sample-bg};
+  --color-nature-sample-border: #{$color-nature-sample-border};
+  --color-nature-sample-text: #{$color-nature-sample-text};
+  // Company (chart / tag / accent). 흰 글자 4.5:1 이상을 만족하도록 조정
+  --color-company-kcar: #{$color-company-kcar};
+  --color-company-encar: #{$color-company-encar};
+  --color-company-kbchachacha: #{$color-company-kbchachacha};
+  --color-company-heydealer: #{$color-company-heydealer};
+  --color-company-daangn-car: #{$color-company-daangn-car};
+  --color-company-market: #{$color-company-market};
+  // Typography
+  --font-family-base: #{$font-family-base};
+  --font-family-mono: #{$font-family-mono};
+  --font-weight-regular: #{$font-weight-regular};
+  --font-weight-medium: #{$font-weight-medium};
+  --font-weight-semibold: #{$font-weight-semibold};
+  --font-weight-bold: #{$font-weight-bold};
+  --font-size-display: #{$font-size-display};
+  --line-height-display: #{$line-height-display};
+  --font-weight-display: #{$font-weight-display};
+  --font-size-h1: #{$font-size-h1};
+  --line-height-h1: #{$line-height-h1};
+  --font-weight-h1: #{$font-weight-h1};
+  --font-size-h2: #{$font-size-h2};
+  --line-height-h2: #{$line-height-h2};
+  --font-weight-h2: #{$font-weight-h2};
+  --font-size-h3: #{$font-size-h3};
+  --line-height-h3: #{$line-height-h3};
+  --font-weight-h3: #{$font-weight-h3};
+  --font-size-body: #{$font-size-body};
+  --line-height-body: #{$line-height-body};
+  --font-weight-body: #{$font-weight-body};
+  --font-size-small: #{$font-size-small};
+  --line-height-small: #{$line-height-small};
+  --font-weight-small: #{$font-weight-small};
+  --font-size-caption: #{$font-size-caption};
+  --line-height-caption: #{$line-height-caption};
+  --font-weight-caption: #{$font-weight-caption};
+  --font-size-number-lg: #{$font-size-number-lg};
+  --line-height-number-lg: #{$line-height-number-lg};
+  --font-weight-number-lg: #{$font-weight-number-lg};
+  --font-size-number-md: #{$font-size-number-md};
+  --line-height-number-md: #{$line-height-number-md};
+  --font-weight-number-md: #{$font-weight-number-md};
+  // Spacing (4px grid)
+  --space-0: #{$space-0};
+  --space-1: #{$space-1};
+  --space-2: #{$space-2};
+  --space-3: #{$space-3};
+  --space-4: #{$space-4};
+  --space-5: #{$space-5};
+  --space-6: #{$space-6};
+  --space-8: #{$space-8};
+  --space-10: #{$space-10};
+  --space-12: #{$space-12};
+  --space-16: #{$space-16};
+  // Radius
+  --radius-sm: #{$radius-sm};
+  --radius-md: #{$radius-md};
+  --radius-lg: #{$radius-lg};
+  --radius-pill: #{$radius-pill};
+  // Shadow
+  --shadow-sm: #{$shadow-sm};
+  --shadow-md: #{$shadow-md};
+  --shadow-lg: #{$shadow-lg};
+  // Control size / layout
+  --control-height-sm: #{$control-height-sm};
+  --control-height-md: #{$control-height-md};
+  --control-height-lg: #{$control-height-lg};
+  --focus-ring-width: #{$focus-ring-width};
+  --focus-ring-offset: #{$focus-ring-offset};
+  --sidebar-width: #{$sidebar-width};
+  --sidebar-width-collapsed: #{$sidebar-width-collapsed};
+  --header-height: #{$header-height};
+  --content-width: #{$content-width};
+  // Breakpoints (min-width)
+  --breakpoint-sm: #{$breakpoint-sm};
+  --breakpoint-md: #{$breakpoint-md};
+  --breakpoint-lg: #{$breakpoint-lg};
+  --breakpoint-xl: #{$breakpoint-xl};
+  // z-index
+  --z-base: #{$z-base};
+  --z-sticky: #{$z-sticky};
+  --z-sidebar: #{$z-sidebar};
+  --z-dropdown: #{$z-dropdown};
+  --z-overlay: #{$z-overlay};
+  --z-modal: #{$z-modal};
+  --z-toast: #{$z-toast};
+  --z-tooltip: #{$z-tooltip};
+  // Motion
+  --duration-fast: #{$duration-fast};
+  --duration-base: #{$duration-base};
+  --easing-standard: #{$easing-standard};
+}

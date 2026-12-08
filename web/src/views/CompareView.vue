@@ -95,14 +95,14 @@ function cell(companyId: string, metricId: string): Observation | undefined {
 </template>
 
 <style scoped lang="scss">
-@use '@/styles/variables' as *;
+@use '@/styles/tokens' as *;
 
 .period-select {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
-  color: $color-muted;
+  gap: $space-2;
+  margin-bottom: $space-3;
+  color: $color-text-muted;
 }
 
 .table-wrap {
@@ -117,15 +117,15 @@ table {
 
 th,
 td {
-  padding: 12px 14px;
+  padding: $space-3 $space-4;
   text-align: left;
   vertical-align: top;
-  border-bottom: 1px solid $color-border;
+  border-bottom: 1px solid $color-border-default;
 }
 
 thead th {
-  background: #f1f3f5;
-  font-weight: 600;
+  background: $color-bg-subtle;
+  font-weight: $font-weight-semibold;
   white-space: nowrap;
 }
 
@@ -136,36 +136,36 @@ tbody tr:last-child td {
 
 tbody th small {
   display: block;
-  font-weight: 400;
-  color: $color-muted;
+  font-weight: $font-weight-regular;
+  color: $color-text-muted;
 }
 
 .is-self {
-  background: #f3f7ff;
+  background: $color-bg-selected;
 }
 
 .value {
-  font-weight: 600;
+  font-weight: $font-weight-semibold;
 
   &.is-null {
-    color: $color-muted;
-    font-weight: 400;
+    color: $color-text-muted;
+    font-weight: $font-weight-regular;
   }
 }
 
 .meta {
-  font-size: 12px;
-  color: $color-muted;
+  font-size: $font-size-caption;
+  color: $color-text-muted;
 }
 
 .note {
-  margin-top: 2px;
+  margin-top: $space-1;
   color: $color-warn-text;
 }
 
 .footnote {
-  margin-top: 12px;
-  font-size: 12px;
-  color: $color-muted;
+  margin-top: $space-3;
+  font-size: $font-size-caption;
+  color: $color-text-muted;
 }
 </style>

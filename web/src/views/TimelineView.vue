@@ -67,29 +67,29 @@ watch([company, category], () => void items.run())
 </template>
 
 <style scoped lang="scss">
-@use '@/styles/variables' as *;
+@use '@/styles/tokens' as *;
 
 .filters {
   display: flex;
-  gap: $gap;
-  margin-bottom: 12px;
+  gap: $space-4;
+  margin-bottom: $space-3;
 
   label {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    color: $color-muted;
+    gap: $space-2;
+    color: $color-text-muted;
   }
 }
 
 .count {
-  margin: 0 0 4px;
-  font-weight: 600;
+  margin: 0 0 $space-1;
+  font-weight: $font-weight-semibold;
 }
 
 .notice {
-  margin: 0 0 12px;
-  font-size: 13px;
-  color: $color-muted;
+  margin: 0 0 $space-3;
+  font-size: $font-size-small;
+  color: $color-text-muted;
 }
 </style>

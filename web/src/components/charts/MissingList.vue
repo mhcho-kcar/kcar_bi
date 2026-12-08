@@ -9,11 +9,11 @@ defineProps<{ names: string[]; label?: string }>()
 </template>
 
 <style scoped lang="scss">
-@use '@/styles/variables' as *;
+@use '@/styles/tokens' as *;
 
 .missing {
-  margin: 8px 0 0;
-  font-size: 12px;
+  margin: $space-2 0 0;
+  font-size: $font-size-caption;
   color: $color-warn-text;
 }
 </style>

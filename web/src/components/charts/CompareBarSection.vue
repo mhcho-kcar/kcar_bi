@@ -88,18 +88,18 @@ const options = computed<ChartOptions<'bar'>>(() => ({
 </template>
 
 <style scoped lang="scss">
-@use '@/styles/variables' as *;
+@use '@/styles/tokens' as *;
 
 .controls {
   display: flex;
-  gap: $gap;
-  margin-bottom: 8px;
+  gap: $space-4;
+  margin-bottom: $space-2;
 
   label {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    color: $color-muted;
+    gap: $space-2;
+    color: $color-text-muted;
   }
 }
 
@@ -108,9 +108,9 @@ const options = computed<ChartOptions<'bar'>>(() => ({
 }
 
 .notes {
-  margin: 8px 0 0;
-  padding-left: 18px;
-  font-size: 12px;
+  margin: $space-2 0 0;
+  padding-left: $space-5;
+  font-size: $font-size-caption;
   color: $color-warn-text;
 }
 </style>

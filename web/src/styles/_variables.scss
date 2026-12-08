@@ -1,21 +1,16 @@
-$color-bg: #f6f7f9;
-$color-surface: #ffffff;
-$color-border: #e3e6ea;
-$color-text: #1f2933;
-$color-muted: #6b7684;
-$color-primary: #1b64da;
-$color-warn-bg: #fff4e5;
-$color-warn-text: #8a4b00;
+// 기존 컴포넌트 호환용 별칭. 새 코드는 _tokens.scss 의 이름을 직접 쓴다.
+@forward './tokens';
+@use './tokens' as t;
 
-$radius: 8px;
-$gap: 16px;
-$content-width: 1200px;
+$color-bg: t.$color-bg-page;
+$color-surface: t.$color-bg-surface;
+$color-border: t.$color-border-default;
+$color-text: t.$color-text-default;
+$color-muted: t.$color-text-muted;
+$color-primary: t.$color-action-primary;
+$color-warn-bg: t.$color-warn-bg;
+$color-warn-text: t.$color-warn-text;
 
-// 기업별 차트 색상 (kcar 가 가장 눈에 띄게)
-$company-colors: (
-  'kcar': #1b64da,
-  'encar': #f59f00,
-  'kbchachacha': #2f9e44,
-  'heydealer': #9c36b5,
-  'daangn_car': #e8590c,
-);
+$radius: t.$radius-md;
+$gap: t.$space-4;
+$content-width: t.$content-width;

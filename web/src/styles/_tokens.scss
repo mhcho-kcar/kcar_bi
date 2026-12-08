@@ -1,0 +1,238 @@
+// 디자인 토큰 — 단일 기준(single source of truth). 이름은 Figma 변수와 1:1 (color/primary/500 ↔ $color-primary-500 ↔ --color-primary-500).
+// 값 변경은 docs/design/DESIGN_SYSTEM.md 와 Figma 변수를 함께 갱신한다. 기업 색은 web/src/utils/colors.ts 와 일치해야 한다.
+
+
+
+// --- Primitives: neutral
+$color-neutral-0: #ffffff;
+$color-neutral-50: #f6f7f9;
+$color-neutral-100: #f1f3f5;
+$color-neutral-200: #e3e6ea;
+$color-neutral-300: #cdd2d8;
+$color-neutral-400: #8a94a1;
+$color-neutral-500: #6b7684;
+$color-neutral-600: #5b6573;
+$color-neutral-700: #4e5968;
+$color-neutral-800: #1f2933;
+$color-neutral-900: #111827;
+
+// --- Primitives: primary (brand blue)
+$color-primary-50: #eef4ff;
+$color-primary-100: #dbe8ff;
+$color-primary-200: #b8d1fb;
+$color-primary-300: #8bb3f5;
+$color-primary-400: #5a8fe8;
+$color-primary-500: #1b64da;
+$color-primary-600: #1553b8;
+$color-primary-700: #114396;
+$color-primary-800: #0d3374;
+
+// --- Primitives: success / warn / danger / info / accent
+$color-success-50: #e8f7ec;
+$color-success-200: #a9dcb6;
+$color-success-500: #1e7a34;
+$color-success-700: #14582a;
+$color-warn-50: #fff4e5;
+$color-warn-200: #f2c98a;
+$color-warn-500: #b45309;
+$color-warn-700: #8a4b00;
+$color-danger-50: #fdecec;
+$color-danger-200: #f3b7b7;
+$color-danger-500: #c92a2a;
+$color-danger-700: #9b1c1c;
+$color-info-50: #eef4ff;
+$color-info-200: #b8d1fb;
+$color-info-500: #1b64da;
+$color-info-700: #114396;
+$color-accent-50: #f3edfc;
+$color-accent-200: #cdb8ee;
+$color-accent-500: #7c3fc4;
+$color-accent-700: #5b2b9a;
+
+// --- Semantic: background
+$color-bg-page: $color-neutral-50;
+$color-bg-surface: $color-neutral-0;
+$color-bg-subtle: $color-neutral-100;
+$color-bg-selected: $color-primary-50;
+$color-bg-overlay: #111827a6;
+
+// --- Semantic: text
+$color-text-default: $color-neutral-800;
+$color-text-muted: $color-neutral-600;
+$color-text-subtle: $color-neutral-500;
+$color-text-disabled: $color-neutral-400;
+$color-text-link: $color-primary-500;
+$color-text-link-hover: $color-primary-700;
+$color-text-on-primary: $color-neutral-0;
+$color-text-on-company: $color-neutral-0;
+$color-text-danger: $color-danger-500;
+
+// --- Semantic: border
+$color-border-default: $color-neutral-200;
+$color-border-strong: $color-neutral-400;
+$color-border-subtle: $color-neutral-100;
+$color-border-focus: $color-primary-500;
+
+// --- Semantic: action
+$color-action-primary: $color-primary-500;
+$color-action-primary-hover: $color-primary-600;
+$color-action-primary-active: $color-primary-700;
+$color-action-primary-subtle: $color-primary-50;
+
+// --- Semantic: status (bg / border / text / solid)
+$color-success-bg: $color-success-50;
+$color-success-border: $color-success-200;
+$color-success-text: $color-success-700;
+$color-success-solid: $color-success-500;
+$color-warn-bg: $color-warn-50;
+$color-warn-border: $color-warn-200;
+$color-warn-text: $color-warn-700;
+$color-warn-solid: $color-warn-500;
+$color-danger-bg: $color-danger-50;
+$color-danger-border: $color-danger-200;
+$color-danger-text: $color-danger-700;
+$color-danger-solid: $color-danger-500;
+$color-info-bg: $color-info-50;
+$color-info-border: $color-info-200;
+$color-info-text: $color-info-700;
+$color-info-solid: $color-info-500;
+
+// --- Semantic: data nature (NatureBadge)
+$color-nature-official-bg: $color-success-50;
+$color-nature-official-border: $color-success-200;
+$color-nature-official-text: $color-success-700;
+$color-nature-third-party-bg: $color-info-50;
+$color-nature-third-party-border: $color-info-200;
+$color-nature-third-party-text: $color-info-700;
+$color-nature-estimate-bg: $color-accent-50;
+$color-nature-estimate-border: $color-accent-200;
+$color-nature-estimate-text: $color-accent-700;
+$color-nature-observed-bg: $color-neutral-100;
+$color-nature-observed-border: $color-neutral-300;
+$color-nature-observed-text: $color-neutral-700;
+$color-nature-sample-bg: $color-warn-50;
+$color-nature-sample-border: $color-warn-200;
+$color-nature-sample-text: $color-warn-700;
+
+// --- Company (chart / tag / accent). 흰 글자 4.5:1 이상을 만족하도록 조정
+$color-company-kcar: #1b64da;
+$color-company-encar: #9a6700;
+$color-company-kbchachacha: #2b7a3d;
+$color-company-heydealer: #9c36b5;
+$color-company-daangn-car: #c2410c;
+$color-company-market: #495057;
+
+// --- Typography
+$font-family-base: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+$font-family-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+$font-size-display: 28px;
+$line-height-display: 36px;
+$font-weight-display: 700;
+$font-size-h1: 22px;
+$line-height-h1: 30px;
+$font-weight-h1: 700;
+$font-size-h2: 17px;
+$line-height-h2: 26px;
+$font-weight-h2: 600;
+$font-size-h3: 15px;
+$line-height-h3: 22px;
+$font-weight-h3: 600;
+$font-size-body: 14px;
+$line-height-body: 22px;
+$font-weight-body: 400;
+$font-size-small: 13px;
+$line-height-small: 20px;
+$font-weight-small: 400;
+$font-size-caption: 12px;
+$line-height-caption: 18px;
+$font-weight-caption: 400;
+$font-size-number-lg: 28px;
+$line-height-number-lg: 34px;
+$font-weight-number-lg: 700;
+$font-size-number-md: 18px;
+$line-height-number-md: 26px;
+$font-weight-number-md: 600;
+
+// --- Spacing (4px grid)
+$space-0: 0;
+$space-1: 4px;
+$space-2: 8px;
+$space-3: 12px;
+$space-4: 16px;
+$space-5: 20px;
+$space-6: 24px;
+$space-8: 32px;
+$space-10: 40px;
+$space-12: 48px;
+$space-16: 64px;
+
+// --- Radius
+$radius-sm: 4px;
+$radius-md: 8px;
+$radius-lg: 12px;
+$radius-pill: 999px;
+
+// --- Shadow
+$shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.06);
+$shadow-md: 0 4px 12px rgba(17, 24, 39, 0.10);
+$shadow-lg: 0 12px 32px rgba(17, 24, 39, 0.16);
+
+// --- Control size / layout
+$control-height-sm: 32px;
+$control-height-md: 40px;
+$control-height-lg: 48px;
+$focus-ring-width: 2px;
+$focus-ring-offset: 2px;
+$sidebar-width: 240px;
+$sidebar-width-collapsed: 64px;
+$header-height: 56px;
+$content-width: 1200px;
+
+// --- Breakpoints (min-width)
+$breakpoint-sm: 640px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 1024px;
+$breakpoint-xl: 1280px;
+
+// --- z-index
+$z-base: 0;
+$z-sticky: 100;
+$z-sidebar: 200;
+$z-dropdown: 300;
+$z-overlay: 400;
+$z-modal: 500;
+$z-toast: 600;
+$z-tooltip: 700;
+
+// --- Motion
+$duration-fast: 120ms;
+$duration-base: 200ms;
+$easing-standard: cubic-bezier(0.2, 0, 0, 1);
+
+// 기업 색 맵 (키는 companies id; daangn_car 는 밑줄)
+$company-colors: (
+  'kcar': $color-company-kcar,
+  'encar': $color-company-encar,
+  'kbchachacha': $color-company-kbchachacha,
+  'heydealer': $color-company-heydealer,
+  'daangn_car': $color-company-daangn-car,
+  'market': $color-company-market,
+);
+
+// 공통 믹스인
+@mixin focus-ring {
+  outline: $focus-ring-width solid $color-border-focus;
+  outline-offset: $focus-ring-offset;
+}
+@mixin tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+@mixin up($bp) {
+  @media (min-width: $bp) {
+    @content;
+  }
+}

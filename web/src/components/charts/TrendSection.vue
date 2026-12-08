@@ -71,19 +71,19 @@ const options = computed<ChartOptions<'line'>>(() => ({
 </template>
 
 <style scoped lang="scss">
-@use '@/styles/variables' as *;
+@use '@/styles/tokens' as *;
 
 .select {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  color: $color-muted;
+  gap: $space-2;
+  color: $color-text-muted;
 }
 
 .def {
-  margin: 4px 0 8px;
-  font-size: 12px;
-  color: $color-muted;
+  margin: $space-1 0 $space-2;
+  font-size: $font-size-caption;
+  color: $color-text-muted;
 }
 
 .box {

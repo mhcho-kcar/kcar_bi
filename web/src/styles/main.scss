@@ -1,4 +1,5 @@
-@use './variables' as *;
+@use './tokens' as *;
+@use './css-vars';
 
 *,
 *::before,
@@ -6,42 +7,101 @@
   box-sizing: border-box;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   margin: 0;
-  background: $color-bg;
-  color: $color-text;
-  font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
-  font-size: 14px;
-  line-height: 1.5;
+  background: $color-bg-page;
+  color: $color-text-default;
+  font-family: $font-family-base;
+  font-size: $font-size-body;
+  line-height: $line-height-body;
+  -webkit-font-smoothing: antialiased;
+}
+
+// 숫자는 자릿수가 정렬되도록 tabular-nums (표·KPI·차트 수치)
+table,
+time,
+.num,
+.value {
+  @include tabular-nums;
+}
+
+// 포커스 링은 항상 보인다 (키보드 포커스)
+:focus-visible {
+  @include focus-ring;
 }
 
 a {
-  color: $color-primary;
+  color: $color-text-link;
+
+  &:hover {
+    color: $color-text-link-hover;
+  }
 }
 
 h1 {
-  margin: 0 0 4px;
-  font-size: 22px;
+  margin: 0 0 $space-1;
+  font-size: $font-size-h1;
+  line-height: $line-height-h1;
+  font-weight: $font-weight-h1;
+}
+
+select,
+input,
+button {
+  font: inherit;
+  color: inherit;
+}
+
+select,
+input[type='text'],
+input[type='search'] {
+  min-height: $control-height-md;
+  padding: 0 $space-3;
+  background: $color-bg-surface;
+  border: 1px solid $color-border-strong;
+  border-radius: $radius-md;
+
+  &:hover:not(:disabled) {
+    border-color: $color-text-muted;
+  }
+
+  &:disabled {
+    color: $color-text-disabled;
+    background: $color-bg-subtle;
+  }
 }
 
 .page-desc {
-  margin: 0 0 $gap;
-  color: $color-muted;
+  margin: 0 0 $space-4;
+  color: $color-text-muted;
 }
 
 .card {
-  background: $color-surface;
-  border: 1px solid $color-border;
-  border-radius: $radius;
-  padding: $gap;
+  background: $color-bg-surface;
+  border: 1px solid $color-border-default;
+  border-radius: $radius-md;
+  padding: $space-4;
 }
 
 .state-msg {
-  padding: 24px;
+  padding: $space-6;
   text-align: center;
-  color: $color-muted;
+  color: $color-text-muted;
 
   &.is-error {
-    color: #c92a2a;
+    color: $color-text-danger;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }

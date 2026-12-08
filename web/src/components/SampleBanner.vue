@@ -6,13 +6,14 @@
 </template>
 
 <style scoped lang="scss">
-@use '@/styles/variables' as *;
+@use '@/styles/tokens' as *;
 
 .sample-banner {
   background: $color-warn-bg;
   color: $color-warn-text;
-  padding: 8px $gap;
+  border-bottom: 1px solid $color-warn-border;
+  padding: $space-2 $space-4;
   text-align: center;
-  font-size: 13px;
+  font-size: $font-size-small;
 }
 </style>

@@ -23,33 +23,33 @@ defineProps<{ title: string; desc?: string; sources: SourceLine[] }>()
 </template>
 
 <style scoped lang="scss">
-@use '@/styles/variables' as *;
+@use '@/styles/tokens' as *;
 
 .chart-section {
-  margin-bottom: $gap;
+  margin-bottom: $space-4;
 
   h2 {
-    margin: 0 0 4px;
-    font-size: 17px;
+    margin: 0 0 $space-1;
+    font-size: $font-size-h2;
   }
 
   .desc {
-    margin: 0 0 12px;
-    color: $color-muted;
-    font-size: 13px;
+    margin: 0 0 $space-3;
+    color: $color-text-muted;
+    font-size: $font-size-small;
   }
 }
 
 .sources {
-  margin-top: 12px;
-  padding-top: 10px;
-  border-top: 1px solid $color-border;
-  font-size: 12px;
-  color: $color-muted;
+  margin-top: $space-3;
+  padding-top: $space-3;
+  border-top: 1px solid $color-border-default;
+  font-size: $font-size-caption;
+  color: $color-text-muted;
 
   ul {
-    margin: 4px 0 0;
-    padding-left: 18px;
+    margin: $space-1 0 0;
+    padding-left: $space-5;
   }
 }
 </style>

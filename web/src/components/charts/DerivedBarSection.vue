@@ -87,16 +87,16 @@ const sourceRows = computed(() => {
 </template>
 
 <style scoped lang="scss">
-@use '@/styles/variables' as *;
+@use '@/styles/tokens' as *;
 
 .controls {
-  margin-bottom: 8px;
+  margin-bottom: $space-2;
 
   label {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    color: $color-muted;
+    gap: $space-2;
+    color: $color-text-muted;
   }
 }
 
@@ -106,13 +106,13 @@ const sourceRows = computed(() => {
 
 .why,
 .basis {
-  margin-top: 10px;
-  font-size: 12px;
-  color: $color-muted;
+  margin-top: $space-3;
+  font-size: $font-size-caption;
+  color: $color-text-muted;
 
   ul {
-    margin: 4px 0 0;
-    padding-left: 18px;
+    margin: $space-1 0 0;
+    padding-left: $space-5;
   }
 }
 </style>
