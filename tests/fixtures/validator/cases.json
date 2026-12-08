@@ -1,0 +1,132 @@
+{
+  "_comment": "검증기 픽스처. 실제 소스 데이터가 아닌 합성 값이다. base 에 patch 를 덮어써서 각 규칙의 위반을 만든다. null patch 값은 필드를 비운다.",
+  "bases": {
+    "revenue": {
+      "company_id": "kcar", "business_model": "direct_sales", "domain": "corp_perf",
+      "metric_id": "revenue", "definition_id": "kcar_revenue_consolidated", "value": "1000000000",
+      "unit": "KRW", "period_type": "year", "period_start": "2025-01-01", "period_end": "2025-12-31",
+      "as_of_date": "2025-12-31", "published_at": "2026-03-20T00:00:00+00:00",
+      "collected_at": "2026-03-21T00:00:00+00:00", "source_id": "opendart",
+      "source_url": "https://example.test/doc/1", "source_locator": "table 2, row 3",
+      "collection_method": "api", "data_nature": "official", "availability_status": "available"
+    },
+    "market_share": {
+      "company_id": "kcar", "business_model": "direct_sales", "domain": "corp_perf",
+      "metric_id": "market_share", "definition_id": "kcar_share_v1", "value": "5.2",
+      "unit": "percent", "period_type": "year", "period_start": "2025-01-01", "period_end": "2025-12-31",
+      "as_of_date": "2025-12-31", "published_at": "2026-03-20T00:00:00+00:00",
+      "collected_at": "2026-03-21T00:00:00+00:00", "source_id": "molit_stat",
+      "source_url": "https://example.test/stat/1", "source_locator": "sheet1!B4",
+      "collection_method": "file", "data_nature": "third_party", "availability_status": "available",
+      "numerator_def": "케이카 판매대수", "denominator_def": "전체 이전등록 중 매매업자 거래분"
+    }
+  },
+  "cases": [
+    {"name": "valid_revenue", "base": "revenue", "expect_status": "passed", "expect_rules": []},
+    {"name": "valid_market_share", "base": "market_share", "expect_status": "passed", "expect_rules": []},
+    {"name": "valid_not_disclosed_without_value", "base": "revenue",
+     "patch": {"value": null, "availability_status": "not_disclosed"}, "expect_status": "passed", "expect_rules": []},
+
+    {"name": "v001_missing_source_locator", "base": "revenue", "patch": {"source_locator": null},
+     "expect_status": "rejected", "expect_rules": ["V-001"]},
+    {"name": "v001_blank_string_counts_as_missing", "base": "revenue", "patch": {"source_url": "  "},
+     "expect_status": "rejected", "expect_rules": ["V-001"]},
+    {"name": "v001_value_null_but_available", "base": "revenue", "patch": {"value": null},
+     "expect_status": "rejected", "expect_rules": ["V-001"]},
+    {"name": "v001_bad_enum", "base": "revenue", "patch": {"data_nature": "guess"},
+     "expect_status": "rejected", "expect_rules": ["V-001"]},
+
+    {"name": "v002_bad_url", "base": "revenue", "patch": {"source_url": "not-a-url"},
+     "expect_status": "rejected", "expect_rules": ["V-002"]},
+    {"name": "v002_unregistered_source", "base": "revenue", "patch": {"source_id": "mystery_site"},
+     "expect_status": "rejected", "expect_rules": ["V-002"]},
+
+    {"name": "v003_unnormalized_unit", "base": "revenue", "patch": {"unit": "억원"},
+     "expect_status": "rejected", "expect_rules": ["V-003"]},
+    {"name": "v003_unit_not_allowed", "base": "revenue", "patch": {"unit": "USD"},
+     "expect_status": "rejected", "expect_rules": ["V-003"]},
+    {"name": "v003_unit_wrong_for_metric", "base": "revenue", "patch": {"unit": "count"},
+     "expect_status": "rejected", "expect_rules": ["V-003"]},
+
+    {"name": "v004_start_after_end", "base": "revenue",
+     "patch": {"period_start": "2025-12-31", "period_end": "2025-01-01"},
+     "expect_status": "rejected", "expect_rules": ["V-004"]},
+    {"name": "v004_span_does_not_match_type", "base": "revenue",
+     "patch": {"period_type": "quarter"}, "expect_status": "rejected", "expect_rules": ["V-004"]},
+    {"name": "v004_type_not_allowed_for_metric", "base": "revenue",
+     "patch": {"period_type": "month", "period_start": "2025-01-01", "period_end": "2025-01-31"},
+     "expect_status": "rejected", "expect_rules": ["V-004"]},
+
+    {"name": "v005_cumulative_in_period_metric", "base": "revenue",
+     "patch": {"period_type": "cumulative"}, "expect_status": "rejected", "expect_rules": ["V-005"]},
+    {"name": "v005_period_in_cumulative_metric", "base": "revenue",
+     "patch": {"metric_id": "cumulative_users", "unit": "count", "value": "1000", "period_type": "year"},
+     "expect_status": "rejected", "expect_rules": ["V-005"]},
+
+    {"name": "v006_ratio_above_100", "base": "market_share", "patch": {"value": "101"},
+     "expect_status": "rejected", "expect_rules": ["V-006"]},
+    {"name": "v006_negative_count", "base": "revenue",
+     "patch": {"metric_id": "units_sold", "unit": "count", "value": "-1"},
+     "expect_status": "rejected", "expect_rules": ["V-006"]},
+
+    {"name": "v007_jump_threshold_unset_is_not_applied", "base": "revenue",
+     "ctx": {"previous_value": "1"}, "expect_status": "passed", "expect_rules": []},
+    {"name": "v007_jump_over_threshold", "base": "revenue",
+     "ctx": {"previous_value": "100000000", "change_threshold": 0.5},
+     "expect_status": "warning", "expect_rules": ["V-007"]},
+    {"name": "v007_within_threshold", "base": "revenue",
+     "ctx": {"previous_value": "900000000", "change_threshold": 0.5},
+     "expect_status": "passed", "expect_rules": []},
+
+    {"name": "v008_opm_matches", "base": "revenue",
+     "patch": {"metric_id": "opm", "unit": "percent", "value": "10"},
+     "ctx": {"related": {"operating_income": "100", "revenue": "1000"}},
+     "expect_status": "passed", "expect_rules": []},
+    {"name": "v008_opm_mismatch", "base": "revenue",
+     "patch": {"metric_id": "opm", "unit": "percent", "value": "20"},
+     "ctx": {"related": {"operating_income": "100", "revenue": "1000"}},
+     "expect_status": "warning", "expect_rules": ["V-008"]},
+    {"name": "v008_quarters_do_not_sum_to_year", "base": "revenue",
+     "ctx": {"quarter_values": ["100000000", "100000000", "100000000", "100000000"]},
+     "expect_status": "warning", "expect_rules": ["V-008"]},
+    {"name": "v008_quarters_sum_to_year", "base": "revenue",
+     "ctx": {"quarter_values": ["250000000", "250000000", "250000000", "250000000"]},
+     "expect_status": "passed", "expect_rules": []},
+
+    {"name": "v009_other_source_differs", "base": "revenue",
+     "ctx": {"others": [{"source_id": "ir_kcar", "value": "900000000"}]},
+     "expect_status": "conflict", "expect_rules": ["V-009"]},
+    {"name": "v009_other_source_same_value_is_fine", "base": "revenue",
+     "ctx": {"others": [{"source_id": "ir_kcar", "value": "1000000000"}]},
+     "expect_status": "passed", "expect_rules": []},
+
+    {"name": "v011_estimated_without_method", "base": "revenue", "patch": {"data_nature": "estimated"},
+     "expect_status": "rejected", "expect_rules": ["V-011"]},
+    {"name": "v011_estimated_with_method", "base": "revenue",
+     "patch": {"data_nature": "estimated", "estimation_method": "패널 기반 외삽", "estimation_inputs": {"panel": 1000}},
+     "expect_status": "passed", "expect_rules": []},
+
+    {"name": "v012_share_without_definitions", "base": "market_share",
+     "patch": {"numerator_def": null, "denominator_def": null},
+     "expect_status": "rejected", "expect_rules": ["V-012"]},
+
+    {"name": "v013_delisted_mapped_to_units_sold", "base": "revenue",
+     "patch": {"metric_id": "units_sold", "unit": "count", "value": "120", "source_label": "delisted"},
+     "expect_status": "rejected", "expect_rules": ["V-013"]},
+    {"name": "v013_active_listings_mapped_to_units_sold", "base": "revenue",
+     "patch": {"metric_id": "units_sold", "unit": "count", "value": "120", "source_label": "active_listings"},
+     "expect_status": "rejected", "expect_rules": ["V-013"]},
+
+    {"name": "v015_stale_for_monthly_source", "base": "revenue",
+     "patch": {"as_of_date": "2025-01-31"}, "ctx": {"refresh_cycle": "monthly"},
+     "expect_status": "warning", "expect_rules": ["V-015"]},
+    {"name": "v015_unknown_cycle_not_checked", "base": "revenue",
+     "patch": {"as_of_date": "2020-01-31"}, "ctx": {"refresh_cycle": "varies"},
+     "expect_status": "passed", "expect_rules": []},
+
+    {"name": "priority_rejected_over_conflict_and_warning", "base": "revenue",
+     "patch": {"unit": "억원"},
+     "ctx": {"others": [{"source_id": "ir_kcar", "value": "1"}]},
+     "expect_status": "rejected", "expect_rules": ["V-003", "V-009"]}
+  ]
+}

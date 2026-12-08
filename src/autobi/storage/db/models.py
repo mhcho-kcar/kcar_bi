@@ -310,6 +310,26 @@ class Observation(Base):
     created_at: Mapped[datetime] = _created_at()
 
 
+class IngestRejection(Base):
+    """validator 가 rejected 로 판정한 입력의 기록 (설계서 §2.8.2, §2.10).
+
+    필수 메타데이터가 없는 레코드는 observation 에 저장할 수 없으므로 원본 payload 를 여기 보관한다.
+    소스 품질 점수 산정과 파서 수정 근거로 사용한다.
+    """
+
+    __tablename__ = "ingest_rejection"
+
+    rejection_id: Mapped[uuid.UUID] = _uuid_pk()
+    source_id: Mapped[str | None] = mapped_column(
+        String(64), index=True
+    )  # 입력 값 그대로 (FK 없음)
+    task_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("task.task_id"))
+    rule_ids: Mapped[list[str]] = mapped_column(JsonType, nullable=False)
+    details: Mapped[list[Any]] = mapped_column(JsonType, nullable=False)
+    payload: Mapped[dict[str, Any]] = mapped_column(JsonType, nullable=False)
+    created_at: Mapped[datetime] = _created_at()
+
+
 class ValidationIssue(Base):
     __tablename__ = "validation_issue"
     __table_args__ = (CheckConstraint(check_in("severity", SEVERITIES), name="severity"),)

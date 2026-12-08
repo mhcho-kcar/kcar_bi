@@ -115,6 +115,49 @@ class DegradePolicy(_Model):
     stop_at: float
 
 
+ViolationAction = Literal["rejected", "warning", "conflict", "separate", "mask"]
+
+
+class RuleDef(_Model):
+    id: str
+    category: str
+    on_violation: ViolationAction
+    description: str
+
+
+class ValidationParams(_Model):
+    required_fields: list[str]
+    unnormalized_unit_tokens: list[str]
+    period_span_days: dict[str, tuple[int, int]]
+    opm_tolerance_pp: float
+    quarter_sum_tolerance_ratio: float
+    conflict_tolerance_ratio: float
+    forbidden_label_mappings: dict[str, list[str]]
+    freshness_max_age_days: dict[str, int]
+
+
+class ValidationConfig(_Model):
+    rules: list[RuleDef]
+    params: ValidationParams
+
+    def action(self, rule_id: str) -> ViolationAction:
+        for r in self.rules:
+            if r.id == rule_id:
+                return r.on_violation
+        raise KeyError(rule_id)
+
+
+EXPECTED_RULE_IDS = tuple(f"V-{n:03d}" for n in range(1, 16))
+
+
+def load_validation_config(config_dir: Path = CONFIG_DIR) -> ValidationConfig:
+    cfg = ValidationConfig.model_validate(_load(config_dir / "validation.yaml"))
+    ids = [r.id for r in cfg.rules]
+    if sorted(ids) != list(EXPECTED_RULE_IDS):
+        raise ValueError(f"validation.yaml 규칙 id 가 V-001~V-015 와 다르다: {ids}")
+    return cfg
+
+
 class AppConfig(_Model):
     companies: list[Company]
     sources: list[Source]
