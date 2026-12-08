@@ -36,7 +36,7 @@ export const MENU_STATUS_LABEL: Record<MenuStatus, string> = {
 }
 
 export const MENU_ITEMS: MenuItem[] = [
-  { id: 'home', label: '종합 대시보드', path: '/', group: 'analysis', status: 'planned', icon: 'home', description: '오늘 봐야 할 변화를 한 화면에서 봅니다.' },
+  { id: 'home', label: '종합 대시보드', path: '/', group: 'analysis', status: 'ready', icon: 'home', description: '오늘 봐야 할 변화를 한 화면에서 봅니다.' },
   { id: 'performance', label: '기업 실적 분석', path: '/performance', group: 'analysis', status: 'ready', icon: 'chart', alsoActiveOn: ['/compare', '/dashboard'], description: '기업별 매출·영업이익 등 실적을 비교합니다.' },
   { id: 'market', label: '중고차 시장 분석', path: '/market', group: 'analysis', status: 'partial', icon: 'market', description: '시장 규모·거래량 추이를 지표별로 봅니다.' },
   { id: 'listings', label: '경쟁사 매물 분석', path: '/listings', group: 'analysis', status: 'planned', icon: 'car', description: '매물 수·가격 변화를 봅니다.' },
@@ -47,8 +47,8 @@ export const MENU_ITEMS: MenuItem[] = [
   { id: 'trends', label: '산업·기술 동향', path: '/trends', group: 'data', status: 'ready', icon: 'news', alsoActiveOn: ['/timeline'], description: '뉴스·정책·투자 이벤트 타임라인.' },
   { id: 'proposals', label: 'AI 기획 제안', path: '/proposals', group: 'planning', status: 'planned', icon: 'bulb', description: '근거가 연결된 기획 제안 초안을 봅니다.' },
   { id: 'reports', label: '보고서·자료실', path: '/reports', group: 'planning', status: 'planned', icon: 'file', description: '일간·주간·월간 보고서를 열람합니다.' },
-  { id: 'sources', label: '데이터 소스 관리', path: '/sources', group: 'operations', status: 'planned', icon: 'database', description: '소스 상태와 약관 확인 현황을 봅니다.' },
-  { id: 'automation', label: '자동화 관리', path: '/automation', group: 'operations', status: 'planned', icon: 'cog', description: '수집 실행 이력과 오류를 봅니다.' },
+  { id: 'sources', label: '데이터 소스 관리', path: '/sources', group: 'operations', status: 'ready', icon: 'database', description: '소스 상태와 약관 확인 현황을 봅니다.' },
+  { id: 'automation', label: '자동화 관리', path: '/automation', group: 'operations', status: 'ready', icon: 'cog', description: '수집 실행 이력과 오류를 봅니다.' },
 ]
 
 /** 개발용 메뉴(스타일가이드). 운영 그룹 하단에만 표시한다. */
