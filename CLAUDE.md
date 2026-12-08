@@ -1,0 +1,94 @@
+# CLAUDE.md — 케이카 경쟁사 분석 사이트 작업 지침
+
+> 이 파일은 Claude Code가 이 저장소에서 작업할 때 따르는 지침이다. 규칙이 바뀌면 이 파일을 먼저 고친다.
+
+## 1. 프로젝트
+
+- **목적**: 케이카를 기준으로 경쟁사(엔카·KB차차차·헤이딜러·당근 중고차)를 비교해서 보여주는 웹사이트.
+- **성격**: 개인 토이 프로젝트. 회사 업무가 아니며 케이카 내부 데이터·시스템과 연동하지 않는다.
+- **사용자**: 프론트엔드 개발자. 백엔드 경험이 적으므로 백엔드는 **단순하게** 유지하고, 새 개념을 넣을 때는 이유를 짧게 설명한다.
+- **현재 단계**: 화면 3개(기업 비교 / 차트 대시보드 / 뉴스·변경 타임라인)와 JSON 파일 기반 API. DB·수집기·로그인 없음.
+
+## 2. 기술 스택
+
+| 영역 | 사용 | 비고 |
+|---|---|---|
+| 프론트 (`web/`) | **Vue 3 + TypeScript** (`<script setup lang="ts">`), Vite, vue-router, Chart.js(vue-chartjs) | Pinia 등은 필요해질 때만 추가 |
+| 스타일 | **SCSS** (`web/src/styles/_variables.scss` 변수 사용, 컴포넌트는 `<style scoped lang="scss">`) | 색·간격은 변수로, 값을 직접 쓰지 않는다 |
+| 린트 | **ESLint 9** (flat config, typescript-eslint, eslint-plugin-vue) | 오류 0 유지. 포매터(Prettier)는 아직 미도입 |
+| 백엔드 (`server/`) | Node 20+ , Express 5, **TypeScript** (`tsx`로 실행) | DB 없음. `server/data/*.json`을 읽어 제공 |
+| 패키지 | npm workspaces (루트 `package.json`) | 의존성 추가는 해당 워크스페이스에: `npm i <pkg> -w web` |
+
+새 라이브러리를 추가하기 전에는 정말 필요한지 먼저 확인한다. 파이썬·DB·Docker는 쓰지 않는다.
+
+## 3. 폴더 구조
+
+```
+web/src/
+  views/        라우트 단위 화면 (CompareView, DashboardView, TimelineView)
+  components/   재사용 컴포넌트 (NatureBadge, SourceLink, StateMessage, SampleBanner)
+  composables/  useAsync 등 재사용 로직
+  api/          fetch 래퍼 (client.ts) — 화면에서 fetch를 직접 호출하지 않는다
+  types/api.ts  서버 응답 타입
+  utils/        표시용 포맷 함수
+  styles/       _variables.scss, main.scss
+server/
+  src/          index.ts(라우트), data.ts(JSON 로더), types.ts
+  data/         companies / metrics / observations / timeline .json  ← 실제 데이터
+```
+
+- `web/src/types/api.ts`와 `server/src/types.ts`는 **같은 모양**이어야 한다. 한쪽을 바꾸면 다른 쪽도 바꾼다.
+
+## 4. 명령어
+
+```bash
+npm install          # 최초 1회
+npm run dev          # 프론트(5173) + 백엔드(3000) 동시 실행
+npm run lint         # ESLint (web + server)
+npm run typecheck    # vue-tsc + tsc
+npm run build        # 프론트 빌드 + 서버 타입 검사
+```
+
+작업을 끝내고 보고하기 전에 `npm run lint`, `npm run typecheck`, `npm run build`를 실행하고 결과를 그대로 알린다. 화면을 바꿨다면 `npm run dev`로 띄워서 눈으로 확인한다.
+
+## 5. 데이터 규칙 (가장 중요)
+
+1. **확인되지 않은 수치를 만들지 않는다.** 모든 수치는 `source`(출처 이름+URL), `asOf`(기준일), `period`(집계 기간), `nature`(성격)가 있어야 한다.
+2. 공개되지 않았거나 확인하지 못한 값은 **`value: null`**. 0·추정·비슷한 값으로 채우지 않는다. 화면에는 "미공개"로 표시된다.
+3. `nature`: `official`(공시·공식 발표) / `third_party`(외부 조사) / `estimate`(추정) / `sample`(화면 확인용 임시 값). **`sample`은 실제 수치가 아니며**, 실제 값으로 바꾸면 `nature`도 함께 바꾼다.
+4. 정의가 다른 지표를 같은 지표로 합치지 않는다. 지표 설명(`metrics.json`의 `description`)에 정의를 적는다.
+5. **등록 매물 수는 판매량이 아니다.** 매물이 사라진 것(삭제)도 판매로 해석하지 않는다.
+6. 사실과 해석(추정·가설)을 화면에서 구분해서 표시한다. 매출 전망 같은 것을 확정 문장으로 쓰지 않는다.
+7. 계산(성장률·점유율 등)이 필요하면 한 곳(서버 또는 `web/src/utils`)에만 구현하고 화면 곳곳에 중복하지 않는다. 계산 결과에도 근거 값의 출처·기준일을 함께 보여준다.
+8. 수치 출처는 사용자가 클릭해 확인할 수 있어야 한다(`source.url`). URL은 http/https만 링크로 렌더링한다.
+
+## 6. 외부 사이트·개인정보·비밀값
+
+- 외부 사이트에서 자동으로 가져오는 기능을 만들 때는 **이용약관과 robots.txt를 먼저 확인**하고 허용된 범위만 쓴다. 로그인·CAPTCHA·차단을 우회하지 않는다.
+- 뉴스는 **제목·URL·게시일·짧은 자체 요약만** 저장한다. 원문 전문을 저장하거나 장문 인용하지 않는다.
+- 리뷰 작성자 이름·ID 등 개인정보를 저장하지 않는다.
+- API 키 등 비밀값은 코드·JSON·로그에 넣지 않는다. 필요해지면 `.env`(git 제외)를 쓰고 `.env.example`에는 키 이름만 적는다. (현재는 키가 필요 없다.)
+
+## 7. 코딩 규칙
+
+- TypeScript `strict`. `any` 금지(불가피하면 이유 주석). 공개 함수·props·emits에 타입을 단다.
+- Vue: Composition API + `<script setup lang="ts">`만 사용. 컴포넌트는 PascalCase, 한 파일 한 컴포넌트.
+- 서버 응답은 `web/src/api/client.ts`를 거치고, 화면은 로딩·에러·빈 상태를 반드시 처리한다(`useAsync`, `StateMessage`).
+- 불러온 값을 그대로 보여준다. `null`을 `0`이나 빈칸으로 바꾸지 않는다.
+- 스타일은 SCSS 변수·`scoped`를 우선 사용한다. 색·간격 값을 하드코딩하지 않는다(차트 색상은 예외이며 `$company-colors`와 동기화).
+- 주석·커밋 메시지는 한국어. 커밋은 작은 단위로, 변경 이유를 적는다.
+- 접근성: 표는 `th`/`scope`를 쓰고, 색만으로 의미를 전달하지 않는다.
+
+## 8. 기업 · 지표 추가
+
+- **기업 추가**: `server/data/companies.json`에 항목 추가. 차트 색은 `web/src/styles/_variables.scss`의 `$company-colors`와 `DashboardView.vue`의 `COLORS`에 같이 추가.
+- **지표 추가**: `server/data/metrics.json`에 `id`, `label`, `unit`, `description`(정의) 추가 후 `observations.json`에 값 입력.
+- **값 추가**: `observations.json`에 `companyId`, `metricId`, `period`, `value`(없으면 null), `asOf`, `source{name,url}`, `nature` 입력. 모르는 값은 `note`에 이유를 적는다.
+
+## 9. 하지 말 것
+
+- 샘플/추정 값을 실제 수치처럼 표시하지 않는다(`sample` 배너·배지를 지우지 않는다).
+- 출처 없는 수치를 데이터 파일에 넣지 않는다.
+- 사용자가 요청하지 않은 기능·라이브러리·백엔드 구조 확장(DB, 인증, 스케줄러 등)을 임의로 추가하지 않는다. 필요해 보이면 먼저 제안한다.
+- 약관·robots 확인 없이 외부 사이트를 크롤링하지 않는다.
+- PR은 사용자가 요청할 때만 만든다. 개발 브랜치는 `claude/zen-rubin-9xg5xg`.

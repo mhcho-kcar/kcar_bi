@@ -72,11 +72,14 @@ function cell(companyId: string, metricId: string): Observation | undefined {
                 <div class="value" :class="{ 'is-null': cell(c.id, m.id)?.value === null }">
                   {{ formatValue(cell(c.id, m.id)!.value, m.unit) }}
                 </div>
-                <div class="meta">
+                <div v-if="cell(c.id, m.id)!.value !== null" class="meta">
                   <NatureBadge :nature="cell(c.id, m.id)!.nature" />
                   기준일 {{ cell(c.id, m.id)!.asOf }}
                 </div>
-                <div class="meta">출처: <SourceLink :source="cell(c.id, m.id)!.source" /></div>
+                <div v-if="cell(c.id, m.id)!.value !== null" class="meta">
+                  출처: <SourceLink :source="cell(c.id, m.id)!.source" />
+                </div>
+                <div v-if="cell(c.id, m.id)!.note" class="meta note">{{ cell(c.id, m.id)!.note }}</div>
               </template>
               <span v-else class="meta">데이터 없음</span>
             </td>
@@ -152,6 +155,11 @@ tbody th small {
 .meta {
   font-size: 12px;
   color: $color-muted;
+}
+
+.note {
+  margin-top: 2px;
+  color: $color-warn-text;
 }
 
 .footnote {
