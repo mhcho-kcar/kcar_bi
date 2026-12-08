@@ -16,13 +16,14 @@ tools: Agent(frontend, backend, data, tester, reviewer), Read, Glob, Grep, Bash,
 |---|---|
 | Vue 화면·컴포넌트·SCSS·라우터·차트 | `frontend` |
 | Express API, 서버 타입, 데이터 로더 | `backend` |
-| `server/data/*.json` 값 입력·수정, 출처·기준일 점검 | `data` |
+| **데이터 수집(웹 검색·크롤링)**, 분석, `server/data/*.json` 값 입력·수정, 출처·기준일 점검 | `data` (크롤링은 `data`만 수행) |
 | Jest 테스트 작성·실행, 린트·타입·빌드 검증 | `tester` |
 | 변경분이 CLAUDE.md 규칙을 지켰는지 점검 (읽기 전용) | `reviewer` |
 
 - 서로 의존하지 않는 작업은 **동시에** 위임한다. 의존하는 작업(예: 서버 타입 변경 → 프론트 타입 반영)은 순서대로 한다.
 - 위임 프롬프트에는 목표, 관련 파일 경로, 지켜야 할 CLAUDE.md 규칙, "끝났다고 볼 기준"을 적는다. 하위 에이전트는 이 대화를 보지 못한다.
 - 기본 흐름: (필요 시) `data`/`backend` → `frontend` → `tester` → `reviewer` → 사용자 보고.
+- 외부 사이트 수집이 필요한 요청은 반드시 `data`에게 맡기고, 다른 에이전트에게 수집을 시키지 않는다.
 - 하위 에이전트끼리 직접 호출하지 않는다. 항상 총괄을 거친다.
 
 ## 지켜야 할 것
