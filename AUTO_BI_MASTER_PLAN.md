@@ -1190,3 +1190,4 @@ gantt
 |---|---|---|
 | v0.1 | 2026-12-08 | 초안 작성 |
 | v0.1.1 | 2026-12-08 | Phase 1 첫 단계 구현 반영: DB는 SQLAlchemy 2.0 + Alembic 확정, Phase 1 테이블 18개만 생성(feature·page_*·ux_change·voc_label·planning_proposal·pgvector 제외), `observation` append-only를 DB 트리거로 강제(validation_status 외 UPDATE·DELETE 차단), enum은 VARCHAR+CHECK, 시장 지표용 `company_id='market'`은 FK 없이 저장, `config/taxonomy/events.yaml`은 부록에 초안이 없어 미작성 |
+| v0.1.2 | 2026-12-08 | validator(V-001~V-015)와 observation 저장 계층 구현 반영: 규칙의 위반 동작·허용 오차를 `config/validation.yaml`로 분리(수치는 전부 [가정]), `rejected` 입력은 `observation`에 저장하지 않고 신규 테이블 `ingest_rejection`(Alembic 0002)에 원본 payload와 함께 기록, 지표 정의(`metric_definition`)가 미등록이면 `STORE-001`로 거부, 같은 출처의 값 변경은 새 version(+이전 행 superseded)·다른 출처의 값 불일치는 `conflict`, V-010은 `split_by_definition`, V-014는 `processing/privacy.mask_pii`로 구현. OpenDART 소스 실사 초안: `docs/sources/opendart.md`(`sources.yaml` 상태는 사람 검토 전까지 `unverified` 유지) |
