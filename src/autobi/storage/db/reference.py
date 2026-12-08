@@ -42,6 +42,19 @@ def sync_reference_data(session: Session, cfg: AppConfig) -> None:
             )
         )
     session.flush()
+    for d in cfg.metric_definitions:
+        session.merge(
+            MetricDefinition(
+                definition_id=d.definition_id,
+                metric_id=d.metric_id,
+                definition_text=d.definition_text,
+                period_type=d.period_type,
+                comparable_group=d.comparable_group,
+                numerator_def=d.numerator_def,
+                denominator_def=d.denominator_def,
+            )
+        )
+    session.flush()
 
 
 def register_definition(

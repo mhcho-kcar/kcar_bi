@@ -149,6 +149,8 @@ class Run(Base):
     started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     ended_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     error: Mapped[str | None] = mapped_column(Text)
+    # 계획 단계에서 만들지 않은 task 와 사유 [[이름, 사유], ...] (예: 소스 미실사, 구현체 없음)
+    plan_notes: Mapped[list[Any] | None] = mapped_column(JsonType)
     created_at: Mapped[datetime] = _created_at()
 
 

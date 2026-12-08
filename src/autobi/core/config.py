@@ -110,6 +110,18 @@ class LlmRole(_Model):
     note: str | None = None
 
 
+class MetricDefinitionDef(_Model):
+    definition_id: str
+    metric_id: str
+    period_type: PeriodType
+    comparable_group: str
+    definition_text: str
+    source_id: str
+    numerator_def: str | None = None
+    denominator_def: str | None = None
+    audit_doc: str | None = None
+
+
 class DegradePolicy(_Model):
     warn_at: float
     stop_at: float
@@ -158,11 +170,33 @@ def load_validation_config(config_dir: Path = CONFIG_DIR) -> ValidationConfig:
     return cfg
 
 
+ErrorAction = Literal["retry", "defer", "pause_source", "fail", "abort_run"]
+
+
+class RetryPolicy(_Model):
+    backoff_seconds: list[int]
+
+
+class RunPolicy(_Model):
+    retry: RetryPolicy
+    error_actions: dict[str, ErrorAction]
+    stale_run_minutes: int
+
+    def action_for(self, error_code: str) -> ErrorAction:
+        """오류 코드(예: NET_TIMEOUT)의 접두사로 동작을 찾는다. 모르는 접두사는 fail."""
+        return self.error_actions.get(error_code.split("_", 1)[0], "fail")
+
+
+def load_run_policy(config_dir: Path = CONFIG_DIR) -> RunPolicy:
+    return RunPolicy.model_validate(_load(config_dir / "run_policy.yaml"))
+
+
 class AppConfig(_Model):
     companies: list[Company]
     sources: list[Source]
     metrics: list[Metric]
     metric_units_allowed: dict[str, list[str]]
+    metric_definitions: list[MetricDefinitionDef]
     schedules: list[Schedule]
     timezone: str
     llm_roles: list[LlmRole]
@@ -187,12 +221,14 @@ def load_config(config_dir: Path = CONFIG_DIR) -> AppConfig:
     schedules = _load(config_dir / "schedules.yaml")
     llm = _load(config_dir / "llm.yaml")
     pages = _load(config_dir / "pages.yaml")
+    mdefs = _load(config_dir / "metric_definitions.yaml")
 
     cfg = AppConfig(
         companies=companies["companies"],
         sources=sources["sources"],
         metrics=metrics["metrics"],
         metric_units_allowed=metrics["units_allowed"],
+        metric_definitions=mdefs["definitions"],
         schedules=schedules["schedules"],
         timezone=schedules["timezone"],
         llm_roles=llm["roles"],
@@ -226,6 +262,26 @@ def _check_references(cfg: AppConfig) -> None:
         for ref in m.derived_from:
             if ref not in metric_ids:
                 errors.append(f"metric {m.metric_id}: derived_from 미정의 지표 {ref!r}")
+
+    metrics_by_id = {m.metric_id: m for m in cfg.metrics}
+    source_ids = {s.source_id for s in cfg.sources}
+    dids = [d.definition_id for d in cfg.metric_definitions]
+    for dup in {i for i in dids if dids.count(i) > 1}:
+        errors.append(f"definition_id 중복: {dup!r}")
+    for d in cfg.metric_definitions:
+        metric = metrics_by_id.get(d.metric_id)
+        if metric is None:
+            errors.append(f"definition {d.definition_id}: 미정의 metric_id {d.metric_id!r}")
+            continue
+        if d.period_type not in metric.period_types:
+            errors.append(f"definition {d.definition_id}: 기간 유형 {d.period_type} 불일치")
+        if d.comparable_group != metric.comparable_group:
+            errors.append(f"definition {d.definition_id}: comparable_group 이 지표 정의와 다름")
+        for req in metric.requires:
+            if req in ("numerator_def", "denominator_def") and not getattr(d, req):
+                errors.append(f"definition {d.definition_id}: {req} 필수")
+        if d.source_id not in source_ids:
+            errors.append(f"definition {d.definition_id}: 미등록 source_id {d.source_id!r}")
 
     roles = {r.role for r in cfg.llm_roles}
     run_types = {s.run_type for s in cfg.schedules}

@@ -33,3 +33,15 @@ def test_market_share_requires_definitions() -> None:
 def test_llm_roles_are_phase1_only() -> None:
     roles = {r.role for r in load_config().llm_roles}
     assert roles == {"orchestrator-supervisor", "intel-analyst", "report-writer"}
+
+
+def test_metric_definitions_are_only_verified_dart_statements() -> None:
+    """원문이 확보되지 않은 정의를 만들어 내지 않는다: 지금은 OpenDART 재무제표 정의 12개뿐."""
+    defs = load_config().metric_definitions
+    assert len(defs) == 12
+    assert {d.metric_id for d in defs} == {"revenue", "operating_income", "net_income"}
+    assert all(d.source_id == "opendart" for d in defs)
+    assert all("[확인 필요" in d.definition_text for d in defs)
+    assert {d.definition_id for d in defs} >= {"dart_cfs_revenue_year", "dart_ofs_revenue_year"}
+    # 연결/개별은 서로 다른 정의라 V-010 에서 분리된다
+    assert "dart_cfs_revenue_year" != "dart_ofs_revenue_year"

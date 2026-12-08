@@ -46,6 +46,8 @@ select = ["E", "F", "I", "UP", "B"]
 "src/autobi/storage/db/models.py" = ["E501"]
 "src/autobi/processing/validator/*.py" = ["E501"]
 "src/autobi/storage/db/*.py" = ["E501"]
+"src/autobi/orchestration/**/*.py" = ["E501"]
+"src/autobi/core/*.py" = ["E501"]
 
 [tool.mypy]
 python_version = "3.12"
