@@ -1,0 +1,737 @@
+[
+  {
+    "companyId": "kcar",
+    "metricId": "revenue",
+    "period": "2022",
+    "value": 20000,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample"
+  },
+  {
+    "companyId": "kcar",
+    "metricId": "revenue",
+    "period": "2023",
+    "value": 22000,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample"
+  },
+  {
+    "companyId": "kcar",
+    "metricId": "revenue",
+    "period": "2024",
+    "value": 24000,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample"
+  },
+  {
+    "companyId": "kcar",
+    "metricId": "operating_income",
+    "period": "2022",
+    "value": 500,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample"
+  },
+  {
+    "companyId": "kcar",
+    "metricId": "operating_income",
+    "period": "2023",
+    "value": 600,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample"
+  },
+  {
+    "companyId": "kcar",
+    "metricId": "operating_income",
+    "period": "2024",
+    "value": 700,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample"
+  },
+  {
+    "companyId": "kcar",
+    "metricId": "mau",
+    "period": "2022",
+    "value": 60,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample"
+  },
+  {
+    "companyId": "kcar",
+    "metricId": "mau",
+    "period": "2023",
+    "value": 65,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample"
+  },
+  {
+    "companyId": "kcar",
+    "metricId": "mau",
+    "period": "2024",
+    "value": 70,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample"
+  },
+  {
+    "companyId": "kcar",
+    "metricId": "active_listings",
+    "period": "2022",
+    "value": 10000,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample"
+  },
+  {
+    "companyId": "kcar",
+    "metricId": "active_listings",
+    "period": "2023",
+    "value": 11000,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample"
+  },
+  {
+    "companyId": "kcar",
+    "metricId": "active_listings",
+    "period": "2024",
+    "value": 12000,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample"
+  },
+  {
+    "companyId": "encar",
+    "metricId": "revenue",
+    "period": "2022",
+    "value": 3000,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample"
+  },
+  {
+    "companyId": "encar",
+    "metricId": "revenue",
+    "period": "2023",
+    "value": 3300,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample"
+  },
+  {
+    "companyId": "encar",
+    "metricId": "revenue",
+    "period": "2024",
+    "value": 3600,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample"
+  },
+  {
+    "companyId": "encar",
+    "metricId": "operating_income",
+    "period": "2022",
+    "value": 800,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample"
+  },
+  {
+    "companyId": "encar",
+    "metricId": "operating_income",
+    "period": "2023",
+    "value": 900,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample"
+  },
+  {
+    "companyId": "encar",
+    "metricId": "operating_income",
+    "period": "2024",
+    "value": 1000,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample"
+  },
+  {
+    "companyId": "encar",
+    "metricId": "mau",
+    "period": "2022",
+    "value": 300,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample"
+  },
+  {
+    "companyId": "encar",
+    "metricId": "mau",
+    "period": "2023",
+    "value": 310,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample"
+  },
+  {
+    "companyId": "encar",
+    "metricId": "mau",
+    "period": "2024",
+    "value": 320,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample"
+  },
+  {
+    "companyId": "encar",
+    "metricId": "active_listings",
+    "period": "2022",
+    "value": 150000,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample"
+  },
+  {
+    "companyId": "encar",
+    "metricId": "active_listings",
+    "period": "2023",
+    "value": 155000,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample"
+  },
+  {
+    "companyId": "encar",
+    "metricId": "active_listings",
+    "period": "2024",
+    "value": 160000,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample"
+  },
+  {
+    "companyId": "kbchachacha",
+    "metricId": "revenue",
+    "period": "2022",
+    "value": 1500,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample"
+  },
+  {
+    "companyId": "kbchachacha",
+    "metricId": "revenue",
+    "period": "2023",
+    "value": 1700,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample"
+  },
+  {
+    "companyId": "kbchachacha",
+    "metricId": "revenue",
+    "period": "2024",
+    "value": 1900,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample"
+  },
+  {
+    "companyId": "kbchachacha",
+    "metricId": "operating_income",
+    "period": "2022",
+    "value": 300,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample"
+  },
+  {
+    "companyId": "kbchachacha",
+    "metricId": "operating_income",
+    "period": "2023",
+    "value": 350,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample"
+  },
+  {
+    "companyId": "kbchachacha",
+    "metricId": "operating_income",
+    "period": "2024",
+    "value": 400,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample"
+  },
+  {
+    "companyId": "kbchachacha",
+    "metricId": "mau",
+    "period": "2022",
+    "value": 250,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample"
+  },
+  {
+    "companyId": "kbchachacha",
+    "metricId": "mau",
+    "period": "2023",
+    "value": 260,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample"
+  },
+  {
+    "companyId": "kbchachacha",
+    "metricId": "mau",
+    "period": "2024",
+    "value": 270,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample"
+  },
+  {
+    "companyId": "kbchachacha",
+    "metricId": "active_listings",
+    "period": "2022",
+    "value": 120000,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample"
+  },
+  {
+    "companyId": "kbchachacha",
+    "metricId": "active_listings",
+    "period": "2023",
+    "value": 125000,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample"
+  },
+  {
+    "companyId": "kbchachacha",
+    "metricId": "active_listings",
+    "period": "2024",
+    "value": 130000,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample"
+  },
+  {
+    "companyId": "heydealer",
+    "metricId": "revenue",
+    "period": "2022",
+    "value": null,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample",
+    "note": "비상장사로 공개된 값이 없는 것으로 가정한 샘플 (null 표시 예시)"
+  },
+  {
+    "companyId": "heydealer",
+    "metricId": "revenue",
+    "period": "2023",
+    "value": null,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample",
+    "note": "비상장사로 공개된 값이 없는 것으로 가정한 샘플 (null 표시 예시)"
+  },
+  {
+    "companyId": "heydealer",
+    "metricId": "revenue",
+    "period": "2024",
+    "value": null,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample",
+    "note": "비상장사로 공개된 값이 없는 것으로 가정한 샘플 (null 표시 예시)"
+  },
+  {
+    "companyId": "heydealer",
+    "metricId": "operating_income",
+    "period": "2022",
+    "value": null,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample",
+    "note": "비상장사로 공개된 값이 없는 것으로 가정한 샘플 (null 표시 예시)"
+  },
+  {
+    "companyId": "heydealer",
+    "metricId": "operating_income",
+    "period": "2023",
+    "value": null,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample",
+    "note": "비상장사로 공개된 값이 없는 것으로 가정한 샘플 (null 표시 예시)"
+  },
+  {
+    "companyId": "heydealer",
+    "metricId": "operating_income",
+    "period": "2024",
+    "value": null,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample",
+    "note": "비상장사로 공개된 값이 없는 것으로 가정한 샘플 (null 표시 예시)"
+  },
+  {
+    "companyId": "heydealer",
+    "metricId": "mau",
+    "period": "2022",
+    "value": 40,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample"
+  },
+  {
+    "companyId": "heydealer",
+    "metricId": "mau",
+    "period": "2023",
+    "value": 50,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample"
+  },
+  {
+    "companyId": "heydealer",
+    "metricId": "mau",
+    "period": "2024",
+    "value": 60,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample"
+  },
+  {
+    "companyId": "heydealer",
+    "metricId": "active_listings",
+    "period": "2022",
+    "value": null,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample",
+    "note": "비상장사로 공개된 값이 없는 것으로 가정한 샘플 (null 표시 예시)"
+  },
+  {
+    "companyId": "heydealer",
+    "metricId": "active_listings",
+    "period": "2023",
+    "value": null,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample",
+    "note": "비상장사로 공개된 값이 없는 것으로 가정한 샘플 (null 표시 예시)"
+  },
+  {
+    "companyId": "heydealer",
+    "metricId": "active_listings",
+    "period": "2024",
+    "value": null,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample",
+    "note": "비상장사로 공개된 값이 없는 것으로 가정한 샘플 (null 표시 예시)"
+  },
+  {
+    "companyId": "daangn_car",
+    "metricId": "revenue",
+    "period": "2022",
+    "value": null,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample",
+    "note": "비상장사로 공개된 값이 없는 것으로 가정한 샘플 (null 표시 예시)"
+  },
+  {
+    "companyId": "daangn_car",
+    "metricId": "revenue",
+    "period": "2023",
+    "value": null,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample",
+    "note": "비상장사로 공개된 값이 없는 것으로 가정한 샘플 (null 표시 예시)"
+  },
+  {
+    "companyId": "daangn_car",
+    "metricId": "revenue",
+    "period": "2024",
+    "value": null,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample",
+    "note": "비상장사로 공개된 값이 없는 것으로 가정한 샘플 (null 표시 예시)"
+  },
+  {
+    "companyId": "daangn_car",
+    "metricId": "operating_income",
+    "period": "2022",
+    "value": null,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample",
+    "note": "비상장사로 공개된 값이 없는 것으로 가정한 샘플 (null 표시 예시)"
+  },
+  {
+    "companyId": "daangn_car",
+    "metricId": "operating_income",
+    "period": "2023",
+    "value": null,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample",
+    "note": "비상장사로 공개된 값이 없는 것으로 가정한 샘플 (null 표시 예시)"
+  },
+  {
+    "companyId": "daangn_car",
+    "metricId": "operating_income",
+    "period": "2024",
+    "value": null,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample",
+    "note": "비상장사로 공개된 값이 없는 것으로 가정한 샘플 (null 표시 예시)"
+  },
+  {
+    "companyId": "daangn_car",
+    "metricId": "mau",
+    "period": "2022",
+    "value": 30,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample"
+  },
+  {
+    "companyId": "daangn_car",
+    "metricId": "mau",
+    "period": "2023",
+    "value": 40,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample"
+  },
+  {
+    "companyId": "daangn_car",
+    "metricId": "mau",
+    "period": "2024",
+    "value": 55,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample"
+  },
+  {
+    "companyId": "daangn_car",
+    "metricId": "active_listings",
+    "period": "2022",
+    "value": 20000,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample"
+  },
+  {
+    "companyId": "daangn_car",
+    "metricId": "active_listings",
+    "period": "2023",
+    "value": 25000,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample"
+  },
+  {
+    "companyId": "daangn_car",
+    "metricId": "active_listings",
+    "period": "2024",
+    "value": 30000,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "샘플 데이터 (실제 수치 아님)",
+      "url": null
+    },
+    "nature": "sample"
+  }
+]

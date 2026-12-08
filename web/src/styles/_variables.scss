@@ -1,0 +1,21 @@
+$color-bg: #f6f7f9;
+$color-surface: #ffffff;
+$color-border: #e3e6ea;
+$color-text: #1f2933;
+$color-muted: #6b7684;
+$color-primary: #1b64da;
+$color-warn-bg: #fff4e5;
+$color-warn-text: #8a4b00;
+
+$radius: 8px;
+$gap: 16px;
+$content-width: 1200px;
+
+// 기업별 차트 색상 (kcar 가 가장 눈에 띄게)
+$company-colors: (
+  'kcar': #1b64da,
+  'encar': #f59f00,
+  'kbchachacha': #2f9e44,
+  'heydealer': #9c36b5,
+  'daangn_car': #e8590c,
+);

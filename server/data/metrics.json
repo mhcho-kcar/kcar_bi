@@ -1,0 +1,26 @@
+[
+  {
+    "id": "revenue",
+    "label": "매출액",
+    "unit": "억원",
+    "description": "해당 연도 매출액"
+  },
+  {
+    "id": "operating_income",
+    "label": "영업이익",
+    "unit": "억원",
+    "description": "해당 연도 영업이익"
+  },
+  {
+    "id": "mau",
+    "label": "월간 이용자(앱)",
+    "unit": "만명",
+    "description": "앱 월간 활성 이용자 수 평균"
+  },
+  {
+    "id": "active_listings",
+    "label": "등록 매물 수",
+    "unit": "대",
+    "description": "기준일 시점 등록된 매물 수. 판매량이 아님."
+  }
+]

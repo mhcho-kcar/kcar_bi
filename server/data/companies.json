@@ -1,0 +1,32 @@
+[
+  {
+    "id": "kcar",
+    "name": "케이카",
+    "type": "직영 중고차 판매",
+    "description": "분석 기준이 되는 우리 회사. 직영 매장 중심의 중고차 판매."
+  },
+  {
+    "id": "encar",
+    "name": "엔카",
+    "type": "중고차 거래 플랫폼",
+    "description": "딜러 매물을 중개하는 온라인 플랫폼."
+  },
+  {
+    "id": "kbchachacha",
+    "name": "KB차차차",
+    "type": "중고차 거래 플랫폼",
+    "description": "딜러 매물을 중개하는 온라인 플랫폼."
+  },
+  {
+    "id": "heydealer",
+    "name": "헤이딜러",
+    "type": "중고차 매입 경매",
+    "description": "내차 팔기 경매 서비스."
+  },
+  {
+    "id": "daangn_car",
+    "name": "당근 중고차",
+    "type": "개인간 거래 플랫폼",
+    "description": "지역 커뮤니티 기반 중고차 거래."
+  }
+]

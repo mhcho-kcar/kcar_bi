@@ -1,0 +1,47 @@
+@use './variables' as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: $color-bg;
+  color: $color-text;
+  font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+a {
+  color: $color-primary;
+}
+
+h1 {
+  margin: 0 0 4px;
+  font-size: 22px;
+}
+
+.page-desc {
+  margin: 0 0 $gap;
+  color: $color-muted;
+}
+
+.card {
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius;
+  padding: $gap;
+}
+
+.state-msg {
+  padding: 24px;
+  text-align: center;
+  color: $color-muted;
+
+  &.is-error {
+    color: #c92a2a;
+  }
+}

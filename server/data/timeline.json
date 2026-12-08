@@ -1,0 +1,67 @@
+[
+  {
+    "id": "t1",
+    "companyId": "kcar",
+    "date": "2026-12-01",
+    "category": "news",
+    "title": "[샘플] 뉴스 제목 예시",
+    "summary": "화면 확인용 샘플입니다. 실제 뉴스가 아닙니다.",
+    "source": {
+      "name": "샘플",
+      "url": null
+    },
+    "nature": "sample"
+  },
+  {
+    "id": "t2",
+    "companyId": "encar",
+    "date": "2026-11-20",
+    "category": "service_change",
+    "title": "[샘플] 서비스 변경 예시",
+    "summary": "화면 확인용 샘플입니다. 실제 변경 내역이 아닙니다.",
+    "source": {
+      "name": "샘플",
+      "url": null
+    },
+    "nature": "sample"
+  },
+  {
+    "id": "t3",
+    "companyId": "kbchachacha",
+    "date": "2026-11-05",
+    "category": "disclosure",
+    "title": "[샘플] 공시 예시",
+    "summary": "화면 확인용 샘플입니다. 실제 공시가 아닙니다.",
+    "source": {
+      "name": "샘플",
+      "url": null
+    },
+    "nature": "sample"
+  },
+  {
+    "id": "t4",
+    "companyId": "heydealer",
+    "date": "2026-10-18",
+    "category": "news",
+    "title": "[샘플] 뉴스 제목 예시 2",
+    "summary": "화면 확인용 샘플입니다. 실제 뉴스가 아닙니다.",
+    "source": {
+      "name": "샘플",
+      "url": null
+    },
+    "nature": "sample"
+  },
+  {
+    "id": "t5",
+    "companyId": "daangn_car",
+    "date": "2026-10-02",
+    "category": "service_change",
+    "title": "[샘플] 서비스 변경 예시 2",
+    "summary": "화면 확인용 샘플입니다. 실제 변경 내역이 아닙니다.",
+    "source": {
+      "name": "샘플",
+      "url": null
+    },
+    "nature": "sample"
+  }
+]
