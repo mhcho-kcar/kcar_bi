@@ -84,6 +84,10 @@ tbody tr:last-child td {
   border-bottom: 0;
 }
 
+tbody th {
+  min-width: 7rem;
+}
+
 tbody th small {
   display: block;
   font-weight: $font-weight-regular;

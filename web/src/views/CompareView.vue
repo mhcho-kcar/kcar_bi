@@ -102,9 +102,7 @@ function onKey(e: KeyboardEvent): void {
         <ul class="warn-list">
           <li v-for="w in basisWarnings" :key="w.metric">
             <strong>{{ w.metric }}</strong>:
-            <span v-for="(i, idx) in w.issues" :key="`${i.companyId}-${i.reason}`">
-              {{ idx > 0 ? ', ' : '' }}{{ i.companyName }}({{ i.detail }})
-            </span>
+            {{ w.issues.map((i) => `${i.companyName}(${i.detail})`).join(', ') }}
           </li>
         </ul>
       </Banner>
