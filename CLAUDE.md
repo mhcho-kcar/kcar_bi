@@ -61,7 +61,7 @@ npm test             # Jest (예정 — 테스트 설정을 추가한 뒤부터 
 4. 정의가 다른 지표를 같은 지표로 합치지 않는다. 지표 설명(`metrics.json`의 `description`)에 정의를 적는다.
 5. **등록 매물 수는 판매량이 아니다.** 매물이 사라진 것(삭제)도 판매로 해석하지 않는다.
 6. 사실과 해석(추정·가설)을 화면에서 구분해서 표시한다. 매출 전망 같은 것을 확정 문장으로 쓰지 않는다.
-7. 계산(성장률·점유율 등)이 필요하면 한 곳(서버 또는 `web/src/utils`)에만 구현하고 화면 곳곳에 중복하지 않는다. 계산 결과에도 근거 값의 출처·기준일을 함께 보여준다.
+7. 계산(증감률·영업이익률·점유율 등)은 **`server/src/derive.ts` 한 곳에서만** 한다(`GET /api/derived`). 화면은 결과를 그대로 표시하고 계산하지 않는다. 근거 값이 하나라도 `null`이면 계산하지 않고 `reason`을 남긴다. 계산 결과에도 근거 값의 출처·기준일을 함께 보여준다.
 8. 수치 출처는 사용자가 클릭해 확인할 수 있어야 한다(`source.url`). URL은 http/https만 링크로 렌더링한다.
 
 ## 6. 외부 사이트·개인정보·비밀값
@@ -88,6 +88,8 @@ npm test             # Jest (예정 — 테스트 설정을 추가한 뒤부터 
 
 - **기업 추가**: `server/data/companies.json`에 항목 추가. 차트 색은 `web/src/styles/_variables.scss`의 `$company-colors`와 `DashboardView.vue`의 `COLORS`에 같이 추가.
 - **지표 추가**: `server/data/metrics.json`에 `id`, `label`, `unit`, `description`(정의) 추가 후 `observations.json`에 값 입력.
+- **시장 지표**: `metrics.json`에 `scope: "market"`으로 추가하고 `observations.json`의 `companyId`는 `"market"`으로 쓴다. **집계 주체·정의가 다른 지표는 같은 지표로 합치지 않고 별도 지표로 만든다.** 점유율은 분자·분모 정의가 확인된 경우에만 만든다.
+- **회계연도·연결/별도**: 달력 연도가 아닌 기간은 `period`에 `2024회계연도(2023.07~2024.06)`처럼 적고 `note`에 연결/별도 기준을 적는다. 연도(YYYY) 단위가 아니면 YoY는 계산하지 않는다.
 - **값 추가**: `observations.json`에 `companyId`, `metricId`, `period`, `value`(없으면 null), `asOf`, `source{name,url}`, `nature` 입력. 모르는 값은 `note`에 이유를 적는다.
 
 ## 9. 하지 말 것

@@ -3,24 +3,42 @@
     "id": "revenue",
     "label": "매출액",
     "unit": "억원",
-    "description": "해당 연도 매출액"
+    "description": "해당 연도 매출액",
+    "scope": "company"
   },
   {
     "id": "operating_income",
     "label": "영업이익",
     "unit": "억원",
-    "description": "해당 연도 영업이익"
+    "description": "해당 연도 영업이익",
+    "scope": "company"
   },
   {
     "id": "mau",
     "label": "월간 이용자(앱)",
     "unit": "만명",
-    "description": "앱 월간 활성 이용자 수 평균"
+    "description": "앱 월간 활성 이용자 수 평균",
+    "scope": "company"
   },
   {
     "id": "active_listings",
     "label": "등록 매물 수",
     "unit": "대",
-    "description": "기준일 시점 등록된 매물 수. 판매량이 아님."
+    "description": "기준일 시점 등록된 매물 수. 판매량이 아님.",
+    "scope": "company"
+  },
+  {
+    "id": "used_car_trades_press",
+    "label": "중고차 전체 거래량 (보도 기준)",
+    "unit": "대",
+    "description": "국내 중고차 전체 거래량. 보도된 \"○○만 대\" 값을 대 단위로 옮긴 것(반올림 값). 집계 주체·정의는 확인 필요.",
+    "scope": "market"
+  },
+  {
+    "id": "used_car_trades_kaizyou",
+    "label": "중고차 실거래 대수 (카이즈유 집계)",
+    "unit": "대",
+    "description": "카이즈유 데이터연구소가 집계한 국내 중고차 실거래 대수(보도). 위 \"보도 기준\" 지표와 정의가 달라 서로 비교하지 않는다.",
+    "scope": "market"
   }
 ]

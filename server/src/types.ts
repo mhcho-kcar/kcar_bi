@@ -13,6 +13,8 @@ export interface Metric {
   label: string
   unit: string
   description: string
+  /** company = 기업별 지표, market = 시장 전체 지표(companyId 'market') */
+  scope: 'company' | 'market'
 }
 
 export interface Source {
@@ -45,4 +47,27 @@ export interface TimelineItem {
   summary: string
   source: Source
   nature: DataNature
+}
+
+/** 서버가 코드로 계산한 파생 지표. LLM·화면이 계산하지 않는다. */
+export type DerivedKind = 'yoy_revenue' | 'yoy_operating_income' | 'operating_margin'
+
+export interface DerivedInput {
+  metricId: string
+  period: string
+  value: number | null
+  asOf: string
+  source: Source
+}
+
+export interface Derived {
+  companyId: string
+  kind: DerivedKind
+  period: string
+  /** 퍼센트(%) 값. 계산할 수 없으면 null */
+  value: number | null
+  /** value 가 null 일 때 이유 */
+  reason?: string
+  /** 계산에 쓴 근거 값(출처·기준일 포함) */
+  inputs: DerivedInput[]
 }

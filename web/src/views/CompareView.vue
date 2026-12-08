@@ -16,7 +16,7 @@ interface Bundle {
 
 const state = useAsync<Bundle>(async () => {
   const [companies, metrics, observations] = await Promise.all([api.companies(), api.metrics(), api.observations()])
-  return { companies, metrics, observations }
+  return { companies, metrics: metrics.filter((m) => m.scope === 'company'), observations }
 })
 
 const period = ref('')
@@ -88,7 +88,8 @@ function cell(companyId: string, metricId: string): Observation | undefined {
       </table>
     </div>
     <p class="footnote">
-      '미공개'는 공개된 값이 없거나 수집하지 못한 경우이며 0이 아닙니다. 등록 매물 수는 판매량이 아닙니다.
+      '미공개'는 공개된 값이 없거나 수집하지 못한 경우이며 0이 아닙니다. 등록 매물 수는 판매량이 아닙니다. 기업마다
+      연결/별도, 회계연도 기준이 다를 수 있으니 각 칸의 메모를 확인하세요.
     </p>
   </template>
 </template>

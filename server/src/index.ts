@@ -1,5 +1,6 @@
 import express from 'express'
 import { getCompanies, getMetrics, getObservations, getTimeline } from './data.js'
+import { computeDerived } from './derive.js'
 
 const app = express()
 const port = Number(process.env.PORT ?? 3000)
@@ -24,6 +25,15 @@ app.get('/api/observations', (req, res) => {
       (typeof metric !== 'string' || o.metricId === metric) &&
       (typeof company !== 'string' || o.companyId === company) &&
       (typeof period !== 'string' || o.period === period),
+  )
+  res.json(rows)
+})
+
+// 파생 지표(증감률·영업이익률). ?kind=operating_margin&company=kcar (모두 선택)
+app.get('/api/derived', (req, res) => {
+  const { kind, company } = req.query
+  const rows = computeDerived(getObservations()).filter(
+    (d) => (typeof kind !== 'string' || d.kind === kind) && (typeof company !== 'string' || d.companyId === company),
   )
   res.json(rows)
 })

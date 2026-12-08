@@ -54,6 +54,149 @@
   {
     "companyId": "kcar",
     "metricId": "revenue",
+    "period": "2022",
+    "value": 21773,
+    "asOf": "2022-12-31",
+    "source": {
+      "name": "더밸류뉴스 (매체 보도)",
+      "url": "https://www.thevaluenews.co.kr/news/174414"
+    },
+    "nature": "third_party",
+    "note": "기사에 K-IFRS 연결 기준으로 기재. 매체 보도/검색 요약 기준, 원문·공시 대조 전 [확인 필요]."
+  },
+  {
+    "companyId": "kcar",
+    "metricId": "operating_income",
+    "period": "2022",
+    "value": 500,
+    "asOf": "2022-12-31",
+    "source": {
+      "name": "더밸류뉴스 (매체 보도)",
+      "url": "https://www.thevaluenews.co.kr/news/174414"
+    },
+    "nature": "third_party",
+    "note": "기사 표기 '500억원'(반올림 값일 수 있음). 연결 기준. 매체 보도/검색 요약 기준, 원문·공시 대조 전 [확인 필요]."
+  },
+  {
+    "companyId": "encar",
+    "metricId": "revenue",
+    "period": "2024회계연도(2023.07~2024.06)",
+    "value": 1021,
+    "asOf": "2024-06-30",
+    "source": {
+      "name": "딜사이트 (매체 보도)",
+      "url": null
+    },
+    "nature": "third_party",
+    "note": "연결 기준, 회계연도 기준이라 달력 연도 값과 비교하지 않는다. 매체 보도/검색 요약 기준, 원문·공시 대조 전 [확인 필요]."
+  },
+  {
+    "companyId": "encar",
+    "metricId": "operating_income",
+    "period": "2024회계연도(2023.07~2024.06)",
+    "value": 287,
+    "asOf": "2024-06-30",
+    "source": {
+      "name": "딜사이트 (매체 보도)",
+      "url": null
+    },
+    "nature": "third_party",
+    "note": "연결 기준, 회계연도 기준. 매체 보도/검색 요약 기준, 원문·공시 대조 전 [확인 필요]."
+  },
+  {
+    "companyId": "heydealer",
+    "metricId": "revenue",
+    "period": "2025",
+    "value": 1517,
+    "asOf": "2025-12-31",
+    "source": {
+      "name": "딜사이트 (매체 보도)",
+      "url": "https://dealsite.co.kr/articles/165401"
+    },
+    "nature": "third_party",
+    "note": "별도 기준(운영사 피알앤디컴퍼니). 연결 기준 값은 미수집이며 연결 영업이익률은 4%대로 보도됨. 매체 보도/검색 요약 기준, 원문·공시 대조 전 [확인 필요]."
+  },
+  {
+    "companyId": "heydealer",
+    "metricId": "operating_income",
+    "period": "2025",
+    "value": 362,
+    "asOf": "2025-12-31",
+    "source": {
+      "name": "딜사이트 (매체 보도)",
+      "url": "https://dealsite.co.kr/articles/165401"
+    },
+    "nature": "third_party",
+    "note": "별도 기준(운영사 피알앤디컴퍼니). 연결 기준 값은 미수집이며 연결 영업이익률은 4%대로 보도됨. 매체 보도/검색 요약 기준, 원문·공시 대조 전 [확인 필요]."
+  },
+  {
+    "companyId": "market",
+    "metricId": "used_car_trades_press",
+    "period": "2022",
+    "value": 2460000,
+    "asOf": "2022-12-31",
+    "source": {
+      "name": "세계일보 (매체 보도)",
+      "url": "https://www.segye.com/newsView/20250201501017"
+    },
+    "nature": "third_party",
+    "note": "보도의 \"○○만 대\" 표기를 대 단위로 옮긴 반올림 값. 집계 주체·정의 확인 필요. 매체 보도/검색 요약 기준, 원문·공시 대조 전 [확인 필요]."
+  },
+  {
+    "companyId": "market",
+    "metricId": "used_car_trades_press",
+    "period": "2023",
+    "value": 2550000,
+    "asOf": "2023-12-31",
+    "source": {
+      "name": "세계일보 (매체 보도)",
+      "url": "https://www.segye.com/newsView/20250201501017"
+    },
+    "nature": "third_party",
+    "note": "보도의 \"○○만 대\" 표기를 대 단위로 옮긴 반올림 값. 집계 주체·정의 확인 필요. 매체 보도/검색 요약 기준, 원문·공시 대조 전 [확인 필요]."
+  },
+  {
+    "companyId": "market",
+    "metricId": "used_car_trades_press",
+    "period": "2024",
+    "value": 2530000,
+    "asOf": "2024-12-31",
+    "source": {
+      "name": "세계일보 (매체 보도)",
+      "url": "https://www.segye.com/newsView/20250201501017"
+    },
+    "nature": "third_party",
+    "note": "보도의 \"○○만 대\" 표기를 대 단위로 옮긴 반올림 값. 집계 주체·정의 확인 필요. 매체 보도/검색 요약 기준, 원문·공시 대조 전 [확인 필요]."
+  },
+  {
+    "companyId": "market",
+    "metricId": "used_car_trades_kaizyou",
+    "period": "2023",
+    "value": 2363327,
+    "asOf": "2023-12-31",
+    "source": {
+      "name": "카이즈유 데이터연구소 집계 (매체 보도)",
+      "url": null
+    },
+    "nature": "third_party",
+    "note": "보도 기재값. 집계 범위 확인 필요. 매체 보도/검색 요약 기준, 원문·공시 대조 전 [확인 필요]."
+  },
+  {
+    "companyId": "market",
+    "metricId": "used_car_trades_kaizyou",
+    "period": "2024",
+    "value": 2346267,
+    "asOf": "2024-12-31",
+    "source": {
+      "name": "카이즈유 데이터연구소 집계 (매체 보도)",
+      "url": null
+    },
+    "nature": "third_party",
+    "note": "보도 기재값(전년 대비 -0.7%로 보도). 집계 범위 확인 필요. 매체 보도/검색 요약 기준, 원문·공시 대조 전 [확인 필요]."
+  },
+  {
+    "companyId": "kcar",
+    "metricId": "revenue",
     "period": "2023",
     "value": null,
     "asOf": "2026-12-08",
@@ -62,7 +205,7 @@
       "url": null
     },
     "nature": "official",
-    "note": "아직 수집하지 않은 값 (공시 확인 후 입력)"
+    "note": "아직 확인된 값이 없음 (공시·보도 확인 후 입력). 추정·역산하지 않음."
   },
   {
     "companyId": "kcar",
@@ -75,10 +218,10 @@
       "url": null
     },
     "nature": "official",
-    "note": "아직 수집하지 않은 값 (공시 확인 후 입력)"
+    "note": "아직 확인된 값이 없음 (공시·보도 확인 후 입력). 추정·역산하지 않음."
   },
   {
-    "companyId": "kcar",
+    "companyId": "encar",
     "metricId": "revenue",
     "period": "2022",
     "value": null,
@@ -88,10 +231,49 @@
       "url": null
     },
     "nature": "official",
-    "note": "아직 수집하지 않은 값 (공시 확인 후 입력)"
+    "note": "아직 확인된 값이 없음 (공시·보도 확인 후 입력). 추정·역산하지 않음."
   },
   {
-    "companyId": "kcar",
+    "companyId": "encar",
+    "metricId": "revenue",
+    "period": "2023",
+    "value": null,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "미수집",
+      "url": null
+    },
+    "nature": "official",
+    "note": "아직 확인된 값이 없음 (공시·보도 확인 후 입력). 추정·역산하지 않음."
+  },
+  {
+    "companyId": "encar",
+    "metricId": "revenue",
+    "period": "2024",
+    "value": null,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "미수집",
+      "url": null
+    },
+    "nature": "official",
+    "note": "아직 확인된 값이 없음 (공시·보도 확인 후 입력). 추정·역산하지 않음."
+  },
+  {
+    "companyId": "encar",
+    "metricId": "revenue",
+    "period": "2025",
+    "value": null,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "미수집",
+      "url": null
+    },
+    "nature": "official",
+    "note": "아직 확인된 값이 없음 (공시·보도 확인 후 입력). 추정·역산하지 않음."
+  },
+  {
+    "companyId": "encar",
     "metricId": "operating_income",
     "period": "2022",
     "value": null,
@@ -101,7 +283,332 @@
       "url": null
     },
     "nature": "official",
-    "note": "아직 수집하지 않은 값 (공시 확인 후 입력)"
+    "note": "아직 확인된 값이 없음 (공시·보도 확인 후 입력). 추정·역산하지 않음."
+  },
+  {
+    "companyId": "encar",
+    "metricId": "operating_income",
+    "period": "2023",
+    "value": null,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "미수집",
+      "url": null
+    },
+    "nature": "official",
+    "note": "아직 확인된 값이 없음 (공시·보도 확인 후 입력). 추정·역산하지 않음."
+  },
+  {
+    "companyId": "encar",
+    "metricId": "operating_income",
+    "period": "2024",
+    "value": null,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "미수집",
+      "url": null
+    },
+    "nature": "official",
+    "note": "아직 확인된 값이 없음 (공시·보도 확인 후 입력). 추정·역산하지 않음."
+  },
+  {
+    "companyId": "encar",
+    "metricId": "operating_income",
+    "period": "2025",
+    "value": null,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "미수집",
+      "url": null
+    },
+    "nature": "official",
+    "note": "아직 확인된 값이 없음 (공시·보도 확인 후 입력). 추정·역산하지 않음."
+  },
+  {
+    "companyId": "kbchachacha",
+    "metricId": "revenue",
+    "period": "2022",
+    "value": null,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "미수집",
+      "url": null
+    },
+    "nature": "official",
+    "note": "아직 확인된 값이 없음 (공시·보도 확인 후 입력). 추정·역산하지 않음."
+  },
+  {
+    "companyId": "kbchachacha",
+    "metricId": "revenue",
+    "period": "2023",
+    "value": null,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "미수집",
+      "url": null
+    },
+    "nature": "official",
+    "note": "아직 확인된 값이 없음 (공시·보도 확인 후 입력). 추정·역산하지 않음."
+  },
+  {
+    "companyId": "kbchachacha",
+    "metricId": "revenue",
+    "period": "2024",
+    "value": null,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "미수집",
+      "url": null
+    },
+    "nature": "official",
+    "note": "아직 확인된 값이 없음 (공시·보도 확인 후 입력). 추정·역산하지 않음."
+  },
+  {
+    "companyId": "kbchachacha",
+    "metricId": "revenue",
+    "period": "2025",
+    "value": null,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "미수집",
+      "url": null
+    },
+    "nature": "official",
+    "note": "아직 확인된 값이 없음 (공시·보도 확인 후 입력). 추정·역산하지 않음."
+  },
+  {
+    "companyId": "kbchachacha",
+    "metricId": "operating_income",
+    "period": "2022",
+    "value": null,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "미수집",
+      "url": null
+    },
+    "nature": "official",
+    "note": "아직 확인된 값이 없음 (공시·보도 확인 후 입력). 추정·역산하지 않음."
+  },
+  {
+    "companyId": "kbchachacha",
+    "metricId": "operating_income",
+    "period": "2023",
+    "value": null,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "미수집",
+      "url": null
+    },
+    "nature": "official",
+    "note": "아직 확인된 값이 없음 (공시·보도 확인 후 입력). 추정·역산하지 않음."
+  },
+  {
+    "companyId": "kbchachacha",
+    "metricId": "operating_income",
+    "period": "2024",
+    "value": null,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "미수집",
+      "url": null
+    },
+    "nature": "official",
+    "note": "아직 확인된 값이 없음 (공시·보도 확인 후 입력). 추정·역산하지 않음."
+  },
+  {
+    "companyId": "kbchachacha",
+    "metricId": "operating_income",
+    "period": "2025",
+    "value": null,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "미수집",
+      "url": null
+    },
+    "nature": "official",
+    "note": "아직 확인된 값이 없음 (공시·보도 확인 후 입력). 추정·역산하지 않음."
+  },
+  {
+    "companyId": "heydealer",
+    "metricId": "revenue",
+    "period": "2022",
+    "value": null,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "미수집",
+      "url": null
+    },
+    "nature": "official",
+    "note": "아직 확인된 값이 없음 (공시·보도 확인 후 입력). 추정·역산하지 않음."
+  },
+  {
+    "companyId": "heydealer",
+    "metricId": "revenue",
+    "period": "2023",
+    "value": null,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "미수집",
+      "url": null
+    },
+    "nature": "official",
+    "note": "아직 확인된 값이 없음 (공시·보도 확인 후 입력). 추정·역산하지 않음."
+  },
+  {
+    "companyId": "heydealer",
+    "metricId": "revenue",
+    "period": "2024",
+    "value": null,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "미수집",
+      "url": null
+    },
+    "nature": "official",
+    "note": "아직 확인된 값이 없음 (공시·보도 확인 후 입력). 추정·역산하지 않음."
+  },
+  {
+    "companyId": "heydealer",
+    "metricId": "operating_income",
+    "period": "2022",
+    "value": null,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "미수집",
+      "url": null
+    },
+    "nature": "official",
+    "note": "아직 확인된 값이 없음 (공시·보도 확인 후 입력). 추정·역산하지 않음."
+  },
+  {
+    "companyId": "heydealer",
+    "metricId": "operating_income",
+    "period": "2023",
+    "value": null,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "미수집",
+      "url": null
+    },
+    "nature": "official",
+    "note": "아직 확인된 값이 없음 (공시·보도 확인 후 입력). 추정·역산하지 않음."
+  },
+  {
+    "companyId": "heydealer",
+    "metricId": "operating_income",
+    "period": "2024",
+    "value": null,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "미수집",
+      "url": null
+    },
+    "nature": "official",
+    "note": "아직 확인된 값이 없음 (공시·보도 확인 후 입력). 추정·역산하지 않음."
+  },
+  {
+    "companyId": "daangn_car",
+    "metricId": "revenue",
+    "period": "2022",
+    "value": null,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "미수집",
+      "url": null
+    },
+    "nature": "official",
+    "note": "아직 확인된 값이 없음 (공시·보도 확인 후 입력). 추정·역산하지 않음."
+  },
+  {
+    "companyId": "daangn_car",
+    "metricId": "revenue",
+    "period": "2023",
+    "value": null,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "미수집",
+      "url": null
+    },
+    "nature": "official",
+    "note": "아직 확인된 값이 없음 (공시·보도 확인 후 입력). 추정·역산하지 않음."
+  },
+  {
+    "companyId": "daangn_car",
+    "metricId": "revenue",
+    "period": "2024",
+    "value": null,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "미수집",
+      "url": null
+    },
+    "nature": "official",
+    "note": "아직 확인된 값이 없음 (공시·보도 확인 후 입력). 추정·역산하지 않음."
+  },
+  {
+    "companyId": "daangn_car",
+    "metricId": "revenue",
+    "period": "2025",
+    "value": null,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "미수집",
+      "url": null
+    },
+    "nature": "official",
+    "note": "아직 확인된 값이 없음 (공시·보도 확인 후 입력). 추정·역산하지 않음."
+  },
+  {
+    "companyId": "daangn_car",
+    "metricId": "operating_income",
+    "period": "2022",
+    "value": null,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "미수집",
+      "url": null
+    },
+    "nature": "official",
+    "note": "아직 확인된 값이 없음 (공시·보도 확인 후 입력). 추정·역산하지 않음."
+  },
+  {
+    "companyId": "daangn_car",
+    "metricId": "operating_income",
+    "period": "2023",
+    "value": null,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "미수집",
+      "url": null
+    },
+    "nature": "official",
+    "note": "아직 확인된 값이 없음 (공시·보도 확인 후 입력). 추정·역산하지 않음."
+  },
+  {
+    "companyId": "daangn_car",
+    "metricId": "operating_income",
+    "period": "2024",
+    "value": null,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "미수집",
+      "url": null
+    },
+    "nature": "official",
+    "note": "아직 확인된 값이 없음 (공시·보도 확인 후 입력). 추정·역산하지 않음."
+  },
+  {
+    "companyId": "daangn_car",
+    "metricId": "operating_income",
+    "period": "2025",
+    "value": null,
+    "asOf": "2026-12-08",
+    "source": {
+      "name": "미수집",
+      "url": null
+    },
+    "nature": "official",
+    "note": "아직 확인된 값이 없음 (공시·보도 확인 후 입력). 추정·역산하지 않음."
   },
   {
     "companyId": "kcar",
@@ -168,78 +675,6 @@
     "metricId": "active_listings",
     "period": "2024",
     "value": 12000,
-    "asOf": "2026-12-08",
-    "source": {
-      "name": "샘플 데이터 (실제 수치 아님)",
-      "url": null
-    },
-    "nature": "sample"
-  },
-  {
-    "companyId": "encar",
-    "metricId": "revenue",
-    "period": "2022",
-    "value": 3000,
-    "asOf": "2026-12-08",
-    "source": {
-      "name": "샘플 데이터 (실제 수치 아님)",
-      "url": null
-    },
-    "nature": "sample"
-  },
-  {
-    "companyId": "encar",
-    "metricId": "revenue",
-    "period": "2023",
-    "value": 3300,
-    "asOf": "2026-12-08",
-    "source": {
-      "name": "샘플 데이터 (실제 수치 아님)",
-      "url": null
-    },
-    "nature": "sample"
-  },
-  {
-    "companyId": "encar",
-    "metricId": "revenue",
-    "period": "2024",
-    "value": 3600,
-    "asOf": "2026-12-08",
-    "source": {
-      "name": "샘플 데이터 (실제 수치 아님)",
-      "url": null
-    },
-    "nature": "sample"
-  },
-  {
-    "companyId": "encar",
-    "metricId": "operating_income",
-    "period": "2022",
-    "value": 800,
-    "asOf": "2026-12-08",
-    "source": {
-      "name": "샘플 데이터 (실제 수치 아님)",
-      "url": null
-    },
-    "nature": "sample"
-  },
-  {
-    "companyId": "encar",
-    "metricId": "operating_income",
-    "period": "2023",
-    "value": 900,
-    "asOf": "2026-12-08",
-    "source": {
-      "name": "샘플 데이터 (실제 수치 아님)",
-      "url": null
-    },
-    "nature": "sample"
-  },
-  {
-    "companyId": "encar",
-    "metricId": "operating_income",
-    "period": "2024",
-    "value": 1000,
     "asOf": "2026-12-08",
     "source": {
       "name": "샘플 데이터 (실제 수치 아님)",
@@ -321,78 +756,6 @@
   },
   {
     "companyId": "kbchachacha",
-    "metricId": "revenue",
-    "period": "2022",
-    "value": 1500,
-    "asOf": "2026-12-08",
-    "source": {
-      "name": "샘플 데이터 (실제 수치 아님)",
-      "url": null
-    },
-    "nature": "sample"
-  },
-  {
-    "companyId": "kbchachacha",
-    "metricId": "revenue",
-    "period": "2023",
-    "value": 1700,
-    "asOf": "2026-12-08",
-    "source": {
-      "name": "샘플 데이터 (실제 수치 아님)",
-      "url": null
-    },
-    "nature": "sample"
-  },
-  {
-    "companyId": "kbchachacha",
-    "metricId": "revenue",
-    "period": "2024",
-    "value": 1900,
-    "asOf": "2026-12-08",
-    "source": {
-      "name": "샘플 데이터 (실제 수치 아님)",
-      "url": null
-    },
-    "nature": "sample"
-  },
-  {
-    "companyId": "kbchachacha",
-    "metricId": "operating_income",
-    "period": "2022",
-    "value": 300,
-    "asOf": "2026-12-08",
-    "source": {
-      "name": "샘플 데이터 (실제 수치 아님)",
-      "url": null
-    },
-    "nature": "sample"
-  },
-  {
-    "companyId": "kbchachacha",
-    "metricId": "operating_income",
-    "period": "2023",
-    "value": 350,
-    "asOf": "2026-12-08",
-    "source": {
-      "name": "샘플 데이터 (실제 수치 아님)",
-      "url": null
-    },
-    "nature": "sample"
-  },
-  {
-    "companyId": "kbchachacha",
-    "metricId": "operating_income",
-    "period": "2024",
-    "value": 400,
-    "asOf": "2026-12-08",
-    "source": {
-      "name": "샘플 데이터 (실제 수치 아님)",
-      "url": null
-    },
-    "nature": "sample"
-  },
-  {
-    "companyId": "kbchachacha",
     "metricId": "mau",
     "period": "2022",
     "value": 250,
@@ -465,84 +828,6 @@
   },
   {
     "companyId": "heydealer",
-    "metricId": "revenue",
-    "period": "2022",
-    "value": null,
-    "asOf": "2026-12-08",
-    "source": {
-      "name": "샘플 데이터 (실제 수치 아님)",
-      "url": null
-    },
-    "nature": "sample",
-    "note": "비상장사로 공개된 값이 없는 것으로 가정한 샘플 (null 표시 예시)"
-  },
-  {
-    "companyId": "heydealer",
-    "metricId": "revenue",
-    "period": "2023",
-    "value": null,
-    "asOf": "2026-12-08",
-    "source": {
-      "name": "샘플 데이터 (실제 수치 아님)",
-      "url": null
-    },
-    "nature": "sample",
-    "note": "비상장사로 공개된 값이 없는 것으로 가정한 샘플 (null 표시 예시)"
-  },
-  {
-    "companyId": "heydealer",
-    "metricId": "revenue",
-    "period": "2024",
-    "value": null,
-    "asOf": "2026-12-08",
-    "source": {
-      "name": "샘플 데이터 (실제 수치 아님)",
-      "url": null
-    },
-    "nature": "sample",
-    "note": "비상장사로 공개된 값이 없는 것으로 가정한 샘플 (null 표시 예시)"
-  },
-  {
-    "companyId": "heydealer",
-    "metricId": "operating_income",
-    "period": "2022",
-    "value": null,
-    "asOf": "2026-12-08",
-    "source": {
-      "name": "샘플 데이터 (실제 수치 아님)",
-      "url": null
-    },
-    "nature": "sample",
-    "note": "비상장사로 공개된 값이 없는 것으로 가정한 샘플 (null 표시 예시)"
-  },
-  {
-    "companyId": "heydealer",
-    "metricId": "operating_income",
-    "period": "2023",
-    "value": null,
-    "asOf": "2026-12-08",
-    "source": {
-      "name": "샘플 데이터 (실제 수치 아님)",
-      "url": null
-    },
-    "nature": "sample",
-    "note": "비상장사로 공개된 값이 없는 것으로 가정한 샘플 (null 표시 예시)"
-  },
-  {
-    "companyId": "heydealer",
-    "metricId": "operating_income",
-    "period": "2024",
-    "value": null,
-    "asOf": "2026-12-08",
-    "source": {
-      "name": "샘플 데이터 (실제 수치 아님)",
-      "url": null
-    },
-    "nature": "sample",
-    "note": "비상장사로 공개된 값이 없는 것으로 가정한 샘플 (null 표시 예시)"
-  },
-  {
-    "companyId": "heydealer",
     "metricId": "mau",
     "period": "2022",
     "value": 40,
@@ -606,84 +891,6 @@
   {
     "companyId": "heydealer",
     "metricId": "active_listings",
-    "period": "2024",
-    "value": null,
-    "asOf": "2026-12-08",
-    "source": {
-      "name": "샘플 데이터 (실제 수치 아님)",
-      "url": null
-    },
-    "nature": "sample",
-    "note": "비상장사로 공개된 값이 없는 것으로 가정한 샘플 (null 표시 예시)"
-  },
-  {
-    "companyId": "daangn_car",
-    "metricId": "revenue",
-    "period": "2022",
-    "value": null,
-    "asOf": "2026-12-08",
-    "source": {
-      "name": "샘플 데이터 (실제 수치 아님)",
-      "url": null
-    },
-    "nature": "sample",
-    "note": "비상장사로 공개된 값이 없는 것으로 가정한 샘플 (null 표시 예시)"
-  },
-  {
-    "companyId": "daangn_car",
-    "metricId": "revenue",
-    "period": "2023",
-    "value": null,
-    "asOf": "2026-12-08",
-    "source": {
-      "name": "샘플 데이터 (실제 수치 아님)",
-      "url": null
-    },
-    "nature": "sample",
-    "note": "비상장사로 공개된 값이 없는 것으로 가정한 샘플 (null 표시 예시)"
-  },
-  {
-    "companyId": "daangn_car",
-    "metricId": "revenue",
-    "period": "2024",
-    "value": null,
-    "asOf": "2026-12-08",
-    "source": {
-      "name": "샘플 데이터 (실제 수치 아님)",
-      "url": null
-    },
-    "nature": "sample",
-    "note": "비상장사로 공개된 값이 없는 것으로 가정한 샘플 (null 표시 예시)"
-  },
-  {
-    "companyId": "daangn_car",
-    "metricId": "operating_income",
-    "period": "2022",
-    "value": null,
-    "asOf": "2026-12-08",
-    "source": {
-      "name": "샘플 데이터 (실제 수치 아님)",
-      "url": null
-    },
-    "nature": "sample",
-    "note": "비상장사로 공개된 값이 없는 것으로 가정한 샘플 (null 표시 예시)"
-  },
-  {
-    "companyId": "daangn_car",
-    "metricId": "operating_income",
-    "period": "2023",
-    "value": null,
-    "asOf": "2026-12-08",
-    "source": {
-      "name": "샘플 데이터 (실제 수치 아님)",
-      "url": null
-    },
-    "nature": "sample",
-    "note": "비상장사로 공개된 값이 없는 것으로 가정한 샘플 (null 표시 예시)"
-  },
-  {
-    "companyId": "daangn_car",
-    "metricId": "operating_income",
     "period": "2024",
     "value": null,
     "asOf": "2026-12-08",

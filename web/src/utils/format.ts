@@ -12,3 +12,9 @@ export function formatValue(value: number | null, unit: string): string {
   if (value === null) return '미공개'
   return `${value.toLocaleString('ko-KR')} ${unit}`
 }
+
+/** 계산된 퍼센트 값 표시. null 은 '계산 불가'. */
+export function formatPercent(value: number | null): string {
+  if (value === null) return '계산 불가'
+  return `${value.toFixed(1)}%`
+}

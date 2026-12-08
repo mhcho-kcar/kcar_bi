@@ -13,6 +13,8 @@ export interface Metric {
   label: string
   unit: string
   description: string
+  /** company = 기업별 지표, market = 시장 전체 지표(companyId 'market') */
+  scope: 'company' | 'market'
 }
 
 export interface Source {
@@ -42,4 +44,24 @@ export interface TimelineItem {
   summary: string
   source: Source
   nature: DataNature
+}
+
+// 서버가 코드로 계산한 파생 지표. 화면은 계산하지 않고 그대로 표시한다.
+export type DerivedKind = 'yoy_revenue' | 'yoy_operating_income' | 'operating_margin'
+
+export interface DerivedInput {
+  metricId: string
+  period: string
+  value: number | null
+  asOf: string
+  source: Source
+}
+
+export interface Derived {
+  companyId: string
+  kind: DerivedKind
+  period: string
+  value: number | null
+  reason?: string
+  inputs: DerivedInput[]
 }

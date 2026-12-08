@@ -19,7 +19,7 @@ npm run dev
 | 경로 | 내용 |
 |---|---|
 | `/compare` | 기업 × 지표 비교 표 (값, 기준일, 출처, 데이터 성격) |
-| `/dashboard` | 지표별 기업 추이 차트 |
+| `/dashboard` | 기업 비교 막대 · 연도별 추이 · 증감률(YoY) · 영업이익률 · 시장 통계 차트 |
 | `/timeline` | 뉴스·서비스 변경·공시 타임라인 |
 
 ## API
@@ -29,6 +29,7 @@ npm run dev
 | `GET /api/companies` | 기업 목록 |
 | `GET /api/metrics` | 지표 목록 |
 | `GET /api/observations?metric=&company=&period=` | 수치 (모두 선택 조건) |
+| `GET /api/derived?kind=&company=` | 서버가 계산한 파생 지표 (`yoy_revenue`, `yoy_operating_income`, `operating_margin`). 근거 값이 없으면 `value: null` + 사유 |
 | `GET /api/timeline?company=&category=` | 타임라인 (최신순) |
 
 ## 데이터 넣는 법

@@ -1,141 +1,66 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
-import { CategoryScale, Chart as ChartJS, Legend, LinearScale, LineElement, PointElement, Tooltip } from 'chart.js'
-import type { ChartData, ChartOptions } from 'chart.js'
-import { Line } from 'vue-chartjs'
+import { onMounted } from 'vue'
 import { api } from '@/api/client'
 import { useAsync } from '@/composables/useAsync'
-import NatureBadge from '@/components/NatureBadge.vue'
-import SourceLink from '@/components/SourceLink.vue'
+import CompareBarSection from '@/components/charts/CompareBarSection.vue'
+import DerivedBarSection from '@/components/charts/DerivedBarSection.vue'
+import MarketSection from '@/components/charts/MarketSection.vue'
+import TrendSection from '@/components/charts/TrendSection.vue'
 import StateMessage from '@/components/StateMessage.vue'
-import type { Company, Metric, Observation } from '@/types/api'
 
-ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Tooltip, Legend)
-
-// _variables.scss 의 $company-colors 와 같은 값
-const COLORS: Record<string, string> = {
-  kcar: '#1b64da',
-  encar: '#f59f00',
-  kbchachacha: '#2f9e44',
-  heydealer: '#9c36b5',
-  daangn_car: '#e8590c',
-}
-
-const base = useAsync(async () => {
-  const [companies, metrics] = await Promise.all([api.companies(), api.metrics()])
-  return { companies, metrics }
-})
-const obs = useAsync<Observation[]>(() => api.observations({ metric: metricId.value }))
-
-const metricId = ref('')
-const metric = computed<Metric | undefined>(() => base.data.value?.metrics.find((m) => m.id === metricId.value))
-const companies = computed<Company[]>(() => base.data.value?.companies ?? [])
-
-onMounted(async () => {
-  await base.run()
-  metricId.value = base.data.value?.metrics[0]?.id ?? ''
-})
-watch(metricId, (id) => {
-  if (id) void obs.run()
+const state = useAsync(async () => {
+  const [companies, metrics, observations, derived] = await Promise.all([
+    api.companies(),
+    api.metrics(),
+    api.observations(),
+    api.derived(),
+  ])
+  return { companies, metrics, observations, derived }
 })
 
-const periods = computed(() => [...new Set((obs.data.value ?? []).map((o) => o.period))].sort())
+onMounted(() => void state.run())
 
-const chartData = computed<ChartData<'line'>>(() => ({
-  labels: periods.value,
-  datasets: companies.value.map((c) => ({
-    label: c.name,
-    borderColor: COLORS[c.id],
-    backgroundColor: COLORS[c.id],
-    borderWidth: c.id === 'kcar' ? 3 : 2,
-    // 미공개(null)는 0 으로 그리지 않고 선을 끊는다
-    spanGaps: false,
-    data: periods.value.map(
-      (p) => (obs.data.value ?? []).find((o) => o.companyId === c.id && o.period === p)?.value ?? null,
-    ),
-  })),
-}))
-
-const chartOptions = computed<ChartOptions<'line'>>(() => ({
-  responsive: true,
-  maintainAspectRatio: false,
-  scales: { y: { title: { display: true, text: metric.value?.unit ?? '' } } },
-}))
-
-const sourceRows = computed(() => {
-  const seen = new Map<string, Observation>()
-  for (const o of obs.data.value ?? []) {
-    seen.set(`${o.source.name}|${o.asOf}|${o.nature}`, o)
-  }
-  return [...seen.values()]
-})
+const YOY_KINDS = [
+  { kind: 'yoy_revenue', label: '매출액 증감률(YoY)' },
+  { kind: 'yoy_operating_income', label: '영업이익 증감률(YoY)' },
+] as const
+const MARGIN_KINDS = [{ kind: 'operating_margin', label: '영업이익률' }] as const
 </script>
 
 <template>
   <h1>차트 대시보드</h1>
-  <p class="page-desc">지표를 고르면 기업별 연도 추이를 선 그래프로 보여줍니다.</p>
+  <p class="page-desc">
+    기업 비교, 연도별 추이, 증감률, 영업이익률, 시장 통계를 한 화면에서 봅니다. 증감률·영업이익률은 서버가 코드로 계산하며,
+    근거 값이 없으면 계산하지 않습니다.
+  </p>
 
-  <StateMessage :loading="base.loading.value" :error="base.error.value" />
+  <StateMessage :loading="state.loading.value" :error="state.error.value" />
 
-  <template v-if="base.data.value">
-    <label class="metric-select">
-      지표
-      <select v-model="metricId">
-        <option v-for="m in base.data.value.metrics" :key="m.id" :value="m.id">
-          {{ m.label }} ({{ m.unit }})
-        </option>
-      </select>
-    </label>
-
-    <p v-if="metric" class="metric-desc">{{ metric.description }}</p>
-
-    <StateMessage :loading="obs.loading.value" :error="obs.error.value" />
-
-    <div v-if="obs.data.value" class="card chart-box">
-      <Line :data="chartData" :options="chartOptions" />
-    </div>
-
-    <div v-if="sourceRows.length" class="card sources">
-      <strong>이 차트의 출처·기준일</strong>
-      <ul>
-        <li v-for="o in sourceRows" :key="`${o.source.name}${o.asOf}${o.nature}`">
-          <SourceLink :source="o.source" /> · 기준일 {{ o.asOf }} <NatureBadge :nature="o.nature" />
-        </li>
-      </ul>
-      <small>끊어진 선은 미공개 값입니다(0이 아님).</small>
-    </div>
+  <template v-if="state.data.value">
+    <CompareBarSection
+      :companies="state.data.value.companies"
+      :metrics="state.data.value.metrics"
+      :observations="state.data.value.observations"
+    />
+    <TrendSection
+      :companies="state.data.value.companies"
+      :metrics="state.data.value.metrics"
+      :observations="state.data.value.observations"
+    />
+    <DerivedBarSection
+      title="증감률 (전년 대비, YoY)"
+      desc="전년 값과 해당 연도 값이 모두 있을 때만 계산합니다. 연도(YYYY) 단위 기간만 대상입니다."
+      :companies="state.data.value.companies"
+      :derived="state.data.value.derived"
+      :kinds="[...YOY_KINDS]"
+    />
+    <DerivedBarSection
+      title="영업이익률 (영업이익 ÷ 매출액)"
+      desc="같은 기간의 매출액과 영업이익이 모두 있는 기업만 표시합니다. 연결/별도 기준이 서로 다를 수 있습니다."
+      :companies="state.data.value.companies"
+      :derived="state.data.value.derived"
+      :kinds="[...MARGIN_KINDS]"
+    />
+    <MarketSection :metrics="state.data.value.metrics" :observations="state.data.value.observations" />
   </template>
 </template>
-
-<style scoped lang="scss">
-@use '@/styles/variables' as *;
-
-.metric-select {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: $color-muted;
-}
-
-.metric-desc {
-  margin: 4px 0 12px;
-  font-size: 13px;
-  color: $color-muted;
-}
-
-.chart-box {
-  height: 380px;
-  margin-bottom: $gap;
-}
-
-.sources {
-  ul {
-    margin: 8px 0;
-    padding-left: 18px;
-  }
-
-  small {
-    color: $color-muted;
-  }
-}
-</style>
