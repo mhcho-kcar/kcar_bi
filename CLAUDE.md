@@ -10,7 +10,7 @@
 
 - **목적**: 국내외 중고차 산업의 정량·정성 데이터를 자동으로 수집 → 정규화 → 검증 → 저장 → 비교 → 해석하여, 케이카 서비스 기획자가 **근거가 연결된** 개선·신규 사업 기획안을 도출하도록 지원하는 BI 플랫폼 + 런타임 LLM 역할 시스템.
 - **설계서**: `AUTO_BI_MASTER_PLAN.md` (v0.1 초안, 2026-12-08)
-- **현재 Phase**: **Phase 0 (준비 및 실사)** — 저장소에는 설계서만 있고 구현 코드는 아직 없다.
+- **현재 Phase**: **Phase 0 (준비 및 실사) + Phase 1 첫 단계(기반)** — 폴더 구조, `config/*.yaml`, uv 프로젝트, DB 스키마(Alembic 0001), `.env.example`까지 완료. 수집기·LLM 역할·화면은 아직 없다. 모든 소스는 `status: unverified`.
   - Phase 0 완료 기준: Phase 1 소스 전부 `status: verified`, 법무·보안 검토 요청 접수, ADR 3건 이상(스택·프론트·LLM 정책) (§4.1)
   - 이후: Phase 1 MVP(공시·통계·뉴스·서비스 변경·일간/주간 보고서) → 2 분석 고도화 → 3 기획 자동화 → 4 플랫폼 확장
 - **비목표**: 케이카 내부 데이터 분석(Phase 4 이후 검토), 초 단위 실시간 시세, 접근 제한 우회 수집.
@@ -200,24 +200,28 @@ docs/              sources/(소스 실사 기록), decisions/(ADR), runbooks/
 
 ## 10. Commands
 
-> **현재 구현 코드가 없으므로 아래 명령은 계획(템플릿)이다.** 실제 구현 시 이 절을 실제 명령으로 갱신한다. 확인하지 않은 명령을 확정처럼 적지 않는다.
+> 아래 명령 중 "구현됨"은 실제로 실행해 확인한 것이고, "(예정)"은 해당 모듈이 아직 없는 계획이다.
 
 ```bash
-# (예정) 의존성 설치 / 테스트
+# 구현됨: 환경·품질
 uv sync
-uv run pytest tests/unit tests/fixtures-based        # 단위 + 파서 회귀
-uv run pytest tests/integration                      # 통합 (테스트 DB 필요)
-uv run python -m autobi.llm_eval --role <role>       # LLM 골든셋 평가 (API 비용 발생)
+uv run ruff check . && uv run ruff format --check .
+uv run mypy
+uv run pytest                                   # 단위(설정 검증). DB 통합 테스트는 TEST_DATABASE_URL 이 있을 때만 실행
 
-# (예정) 실행
-uv run python -m autobi.orchestration run --type daily
-uv run python -m autobi.orchestration rerun --run-id <run_id>   # 특정 run 재실행
-uv run python scripts/backfill.py --source <source_id> --from <YYYY-MM-DD>
-uv run python scripts/reprocess.py --source <source_id>          # 파서·규칙 변경 후 재처리
-uv run python scripts/source_healthcheck.py                      # 소스 접근성·약관 재확인
-
-# (예정) DB 마이그레이션
+# 구현됨: DB (PostgreSQL 16, DATABASE_URL 필요)
 uv run alembic upgrade head
+uv run alembic downgrade base
+uv run alembic revision --autogenerate -m "<message>"
+TEST_DATABASE_URL=$DATABASE_URL uv run pytest tests/integration   # 스키마 제약·append-only 검증
+
+# (예정) 실행 — 수집기·run_controller 구현 후
+uv run python -m autobi.orchestration run --type daily
+uv run python -m autobi.orchestration rerun --run-id <run_id>
+uv run python scripts/backfill.py --source <source_id> --from <YYYY-MM-DD>
+uv run python scripts/reprocess.py --source <source_id>
+uv run python scripts/source_healthcheck.py
+uv run python -m autobi.llm_eval --role <role>  # LLM 골든셋 평가 (API 비용 발생)
 ```
 
 - run_type: `daily`, `weekly`, `monthly`, `quarterly`, `adhoc` (+ `disclosure_watch`, `release_watch`). 주기는 `config/schedules.yaml`.

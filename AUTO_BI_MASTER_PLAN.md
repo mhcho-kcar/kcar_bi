@@ -1189,3 +1189,4 @@ gantt
 | 버전 | 날짜 | 내용 |
 |---|---|---|
 | v0.1 | 2026-12-08 | 초안 작성 |
+| v0.1.1 | 2026-12-08 | Phase 1 첫 단계 구현 반영: DB는 SQLAlchemy 2.0 + Alembic 확정, Phase 1 테이블 18개만 생성(feature·page_*·ux_change·voc_label·planning_proposal·pgvector 제외), `observation` append-only를 DB 트리거로 강제(validation_status 외 UPDATE·DELETE 차단), enum은 VARCHAR+CHECK, 시장 지표용 `company_id='market'`은 FK 없이 저장, `config/taxonomy/events.yaml`은 부록에 초안이 없어 미작성 |
