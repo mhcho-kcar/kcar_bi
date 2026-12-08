@@ -17,6 +17,7 @@
 | 스타일 | **SCSS** (`web/src/styles/_variables.scss` 변수 사용, 컴포넌트는 `<style scoped lang="scss">`) | 색·간격은 변수로, 값을 직접 쓰지 않는다 |
 | 린트 | **ESLint 9** (flat config, typescript-eslint, eslint-plugin-vue) | 오류 0 유지. 포매터(Prettier)는 아직 미도입 |
 | 백엔드 (`server/`) | Node 20+ , Express 5, **TypeScript** (`tsx`로 실행) | DB 없음. `server/data/*.json`을 읽어 제공 |
+| 테스트 | **Jest + Testing Library** (Vue는 `@testing-library/vue`) | **아직 설치 전.** 처음 테스트를 추가할 때 `web/`, `server/`에 설정을 같이 만든다 (§4, §7) |
 | 패키지 | npm workspaces (루트 `package.json`) | 의존성 추가는 해당 워크스페이스에: `npm i <pkg> -w web` |
 
 새 라이브러리를 추가하기 전에는 정말 필요한지 먼저 확인한다. 파이썬·DB·Docker는 쓰지 않는다.
@@ -25,8 +26,8 @@
 
 ```
 web/src/
-  views/        라우트 단위 화면 (CompareView, DashboardView, TimelineView)
-  components/   재사용 컴포넌트 (NatureBadge, SourceLink, StateMessage, SampleBanner)
+  components/   모든 컴포넌트는 여기 작성 (NatureBadge, SourceLink, StateMessage, SampleBanner)
+  views/        라우트가 연결되는 페이지 (CompareView, DashboardView, TimelineView). 화면 조각은 components/ 로 분리해서 쓴다
   composables/  useAsync 등 재사용 로직
   api/          fetch 래퍼 (client.ts) — 화면에서 fetch를 직접 호출하지 않는다
   types/api.ts  서버 응답 타입
@@ -47,14 +48,15 @@ npm run dev          # 프론트(5173) + 백엔드(3000) 동시 실행
 npm run lint         # ESLint (web + server)
 npm run typecheck    # vue-tsc + tsc
 npm run build        # 프론트 빌드 + 서버 타입 검사
+npm test             # Jest (예정 — 테스트 설정을 추가한 뒤부터 사용)
 ```
 
-작업을 끝내고 보고하기 전에 `npm run lint`, `npm run typecheck`, `npm run build`를 실행하고 결과를 그대로 알린다. 화면을 바꿨다면 `npm run dev`로 띄워서 눈으로 확인한다.
+작업을 끝내고 보고하기 전에 `npm run lint`, `npm run typecheck`, `npm run build`(테스트가 있으면 `npm test`도)를 실행하고 결과를 그대로 알린다. 화면을 바꿨다면 `npm run dev`로 띄워서 눈으로 확인한다.
 
 ## 5. 데이터 규칙 (가장 중요)
 
 1. **확인되지 않은 수치를 만들지 않는다.** 모든 수치는 `source`(출처 이름+URL), `asOf`(기준일), `period`(집계 기간), `nature`(성격)가 있어야 한다.
-2. 공개되지 않았거나 확인하지 못한 값은 **`value: null`**. 0·추정·비슷한 값으로 채우지 않는다. 화면에는 "미공개"로 표시된다.
+2. 공개되지 않았거나 확인하지 못한 값은 **`value: null`**. 0·추정·비슷한 값으로 채우지 않는다. 화면에는 "미공개"로 표시된다. **미공개는 미공개로 둔다** — 다른 지표·다른 기업·과거 값으로 짐작해서 메우거나, 출처가 불분명한 자료로 대신 채우지 않는다. 나중에 공식 출처가 확인되면 그때 값을 넣는다.
 3. `nature`: `official`(공시·공식 발표) / `third_party`(외부 조사) / `estimate`(추정) / `sample`(화면 확인용 임시 값). **`sample`은 실제 수치가 아니며**, 실제 값으로 바꾸면 `nature`도 함께 바꾼다.
 4. 정의가 다른 지표를 같은 지표로 합치지 않는다. 지표 설명(`metrics.json`의 `description`)에 정의를 적는다.
 5. **등록 매물 수는 판매량이 아니다.** 매물이 사라진 것(삭제)도 판매로 해석하지 않는다.
@@ -67,12 +69,15 @@ npm run build        # 프론트 빌드 + 서버 타입 검사
 - 외부 사이트에서 자동으로 가져오는 기능을 만들 때는 **이용약관과 robots.txt를 먼저 확인**하고 허용된 범위만 쓴다. 로그인·CAPTCHA·차단을 우회하지 않는다.
 - 뉴스는 **제목·URL·게시일·짧은 자체 요약만** 저장한다. 원문 전문을 저장하거나 장문 인용하지 않는다.
 - 리뷰 작성자 이름·ID 등 개인정보를 저장하지 않는다.
-- API 키 등 비밀값은 코드·JSON·로그에 넣지 않는다. 필요해지면 `.env`(git 제외)를 쓰고 `.env.example`에는 키 이름만 적는다. (현재는 키가 필요 없다.)
+- API 키 등 비밀값은 코드·JSON·로그에 넣지 않는다. 필요해지면 `.env`를 쓰고 `.env.example`에는 키 이름만 적는다. (현재는 키가 필요 없다.)
+- **`.env` 파일은 절대 커밋하지 않는다.** (`.env`, `.env.*`는 `.gitignore`에 등록돼 있고 `.env.example`만 예외.) 커밋 전에 `git status`로 `.env*`가 스테이징되지 않았는지 확인하고, `git add -A`·`git add .`를 쓸 때 특히 주의한다. 실수로 커밋되면 즉시 사용자에게 알린다.
 
 ## 7. 코딩 규칙
 
-- TypeScript `strict`. `any` 금지(불가피하면 이유 주석). 공개 함수·props·emits에 타입을 단다.
+- **TypeScript를 사용한다.** 프론트·백엔드 모두 `.ts`/`.vue`(`lang="ts"`)만 작성하고 JavaScript 파일(`.js`)로 로직을 만들지 않는다(설정 파일 제외). `strict`, `any` 금지(불가피하면 이유 주석). 공개 함수·props·emits에 타입을 단다.
+- **컴포넌트는 `web/src/components/` 아래에 작성한다.** 라우트에 연결되는 페이지만 `web/src/views/`에 둔다.
 - Vue: Composition API + `<script setup lang="ts">`만 사용. 컴포넌트는 PascalCase, 한 파일 한 컴포넌트.
+- **테스트**: Jest + Testing Library. 파일은 대상 옆에 `*.test.ts`로 둔다. 컴포넌트는 `@testing-library/vue`로 **사용자에게 보이는 결과**(텍스트·역할)를 검증하고, 구현 세부사항은 검증하지 않는다. 데이터 표시 규칙(미공개 표시, 출처·기준일 표시)은 테스트로 고정한다. 실제 외부 사이트를 호출하는 테스트는 쓰지 않는다.
 - 서버 응답은 `web/src/api/client.ts`를 거치고, 화면은 로딩·에러·빈 상태를 반드시 처리한다(`useAsync`, `StateMessage`).
 - 불러온 값을 그대로 보여준다. `null`을 `0`이나 빈칸으로 바꾸지 않는다.
 - 스타일은 SCSS 변수·`scoped`를 우선 사용한다. 색·간격 값을 하드코딩하지 않는다(차트 색상은 예외이며 `$company-colors`와 동기화).
@@ -91,4 +96,6 @@ npm run build        # 프론트 빌드 + 서버 타입 검사
 - 출처 없는 수치를 데이터 파일에 넣지 않는다.
 - 사용자가 요청하지 않은 기능·라이브러리·백엔드 구조 확장(DB, 인증, 스케줄러 등)을 임의로 추가하지 않는다. 필요해 보이면 먼저 제안한다.
 - 약관·robots 확인 없이 외부 사이트를 크롤링하지 않는다.
+- `.env`, `.env.*`(`.env.example` 제외)를 커밋하지 않는다. 비밀값이 든 파일을 `git add` 하지 않는다.
+- 미공개 값을 추정치로 채우지 않는다.
 - PR은 사용자가 요청할 때만 만든다. 개발 브랜치는 `claude/zen-rubin-9xg5xg`.
