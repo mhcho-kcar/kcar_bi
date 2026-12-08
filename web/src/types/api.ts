@@ -103,3 +103,21 @@ export interface RunEntry {
   summary: string
   errors: RunError[]
 }
+
+export type ReportType = 'daily' | 'weekly' | 'monthly'
+
+/** GET /api/reports 항목. id 는 reports/ 기준 상대경로에서 .md 를 뺀 값(예: daily/2026-12-08) */
+export interface ReportMeta {
+  id: string
+  type: ReportType
+  /** YYYY-MM-DD (파일명에서) */
+  date: string
+  /** 마크다운 첫 번째 # 제목 */
+  title: string
+}
+
+/** GET /api/reports/:type/:date 응답 */
+export interface ReportDetail {
+  meta: ReportMeta
+  markdown: string
+}

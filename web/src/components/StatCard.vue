@@ -17,15 +17,16 @@ const props = withDefaults(
     deltaLabel?: string
     /** 증감이 null 일 때 사유 */
     deltaNote?: string
-    source: Source
-    asOf: string
-    nature: DataNature | 'observed'
+    /** 수치 데이터면 출처·기준일·성격을 함께 준다. 레지스트리 개수 같은 집계 카드는 생략 가능 */
+    source?: Source
+    asOf?: string
+    nature?: DataNature | 'observed'
     to?: string
     tone?: 'neutral' | 'success' | 'warn' | 'danger'
     company?: string
     loading?: boolean
   }>(),
-  { unit: '', delta: undefined, deltaLabel: undefined, deltaNote: undefined, to: undefined, tone: 'neutral', company: undefined, loading: false },
+  { unit: '', delta: undefined, deltaLabel: undefined, deltaNote: undefined, source: undefined, asOf: undefined, nature: undefined, to: undefined, tone: 'neutral', company: undefined, loading: false },
 )
 
 const accent = computed(() => (props.company ? COMPANY_COLORS[props.company] : undefined))
@@ -58,7 +59,7 @@ const deltaText = computed(() => {
         <span v-else>계산 불가<template v-if="deltaNote"> · {{ deltaNote }}</template></span>
         <span v-if="deltaLabel" class="delta-label">{{ deltaLabel }}</span>
       </div>
-      <div class="meta">
+      <div v-if="source && asOf && nature" class="meta">
         <NatureBadge :nature="nature" />
         <span>기준일 <time :datetime="asOf">{{ asOf }}</time></span>
         <span>출처: <SourceLink :source="source" /></span>

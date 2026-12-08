@@ -2,20 +2,12 @@
 import { computed } from 'vue'
 import NatureBadge from '@/components/NatureBadge.vue'
 import { COMPANY_COLORS } from '@/utils/colors'
-import type { TimelineCategory, TimelineItem } from '@/types/api'
-
-const CATEGORY_LABEL: Record<TimelineCategory, string> = {
-  news: '뉴스',
-  service_change: '서비스 변경',
-  disclosure: '공시',
-}
+import { CATEGORY_LABEL, safeHttpUrl } from '@/components/news/newsUtils'
+import type { TimelineItem } from '@/types/api'
 
 const props = defineProps<{ item: TimelineItem; companyName: string }>()
 
-// http/https 링크만 허용한다
-const safeUrl = computed(() =>
-  props.item.source.url && /^https?:\/\//.test(props.item.source.url) ? props.item.source.url : null,
-)
+const safeUrl = computed(() => safeHttpUrl(props.item.source.url))
 const accent = computed(() => COMPANY_COLORS[props.item.companyId] ?? COMPANY_COLORS.market)
 </script>
 

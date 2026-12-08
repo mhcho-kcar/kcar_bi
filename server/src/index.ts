@@ -1,5 +1,6 @@
 import express from 'express'
 import { getCompanies, getMetrics, getObservations, getRuns, getSources, getTimeline } from './data.js'
+import { listReports, readReport } from './reports.js'
 import { computeAutoCollect, computeDerived } from './derive.js'
 
 const app = express()
@@ -63,6 +64,21 @@ app.get('/api/sources', (req, res) => {
 // 수집 이력. 최신순.
 app.get('/api/runs', (_req, res) => {
   res.json(getRuns().sort((a, b) => b.startedAt.localeCompare(a.startedAt)))
+})
+
+// 보고서 목록(최신순). reports/ 가 없으면 빈 배열.
+app.get('/api/reports', (_req, res) => {
+  res.json(listReports())
+})
+
+// type=daily|weekly|monthly, date=YYYY-MM-DD 만 허용(그 외 400, 파일 없음 404)
+app.get('/api/reports/:type/:date', (req, res) => {
+  const r = readReport(req.params.type, req.params.date)
+  if (!r.ok) {
+    res.status(r.status).json({ error: r.error })
+    return
+  }
+  res.json({ meta: r.meta, markdown: r.markdown })
 })
 
 app.use('/api', (_req, res) => {
