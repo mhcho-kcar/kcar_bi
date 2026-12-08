@@ -109,8 +109,9 @@ npm test             # Jest (예정 — 테스트 설정을 추가한 뒤부터 
 
 | 에이전트 | 역할 | 도구 |
 |---|---|---|
-| `lead` | 총괄: 작업 분해·위임·취합·보고 | Agent(하위 5개), 읽기, Bash |
-| `frontend` | `web/` Vue·SCSS·라우터·차트 | 읽기·수정·Bash |
+| `lead` | 총괄: 작업 분해·위임·취합·보고 | Agent(하위 6개), 읽기, Bash |
+| `design` | 디자인 토큰·컴포넌트 명세(Figma용)·스타일 일관성 | 읽기·수정·Bash |
+| `frontend` | `web/` Vue·라우터·차트 (스타일은 `_tokens.scss` 사용) | 읽기·수정·Bash |
 | `backend` | `server/src/` Express API·타입 | 읽기·수정·Bash |
 | `data` | **데이터 수집(웹 검색·크롤링)·분석**, `server/data/*.json` 값 입력, 출처·기준일 점검 | 읽기·수정·Bash·WebSearch |
 | `tester` | Jest 테스트 작성, lint·typecheck·build 검증 | 읽기·수정·Bash |
