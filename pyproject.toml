@@ -10,6 +10,8 @@ dependencies = [
     "sqlalchemy>=2.0",
     "alembic>=1.13",
     "psycopg[binary]>=3.2",
+    "fastapi>=0.165.2",
+    "uvicorn[standard]>=0.56.0",
 ]
 
 [dependency-groups]
@@ -18,6 +20,7 @@ dev = [
     "ruff>=0.6",
     "mypy>=1.11",
     "types-PyYAML",
+    "httpx>=0.29.0",
 ]
 
 [build-system]
@@ -48,6 +51,8 @@ select = ["E", "F", "I", "UP", "B"]
 "src/autobi/storage/db/*.py" = ["E501"]
 "src/autobi/orchestration/**/*.py" = ["E501"]
 "src/autobi/core/*.py" = ["E501"]
+"src/autobi/reporting/*.py" = ["E501"]
+"src/autobi/api/*.py" = ["E501"]
 
 [tool.mypy]
 python_version = "3.12"

@@ -72,3 +72,14 @@ docker compose exec db psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c '\dt'
 ```
 
 > 이 README 의 docker 절차는 이 저장소의 개발 세션(도커 데몬 없음)에서는 실행해 보지 못했다. 설정 파일 문법만 `docker compose config` 로 확인했다. 로컬에서 처음 실행할 때 문제가 있으면 알려 달라.
+
+### 4. 기업 실적 화면
+
+DB(`DATABASE_URL`)에 저장된 `corp_perf` 관측값을 출처·기준일과 함께 보여주는 읽기 전용 화면이다.
+
+```bash
+uv run uvicorn --factory autobi.api.app:create_default_app --port 8000
+```
+
+- `http://localhost:8000/` — 표 화면(기업·지표 필터). `GET /api/corp-perf` — 같은 데이터 JSON. `GET /healthz`.
+- 화면은 저장된 값을 그대로 표시하며 계산·추정을 하지 않는다. 수집기가 아직 없으므로 데이터가 없으면 빈 상태 안내가 표시된다.
