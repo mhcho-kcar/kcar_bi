@@ -99,3 +99,20 @@ npm test             # Jest (예정 — 테스트 설정을 추가한 뒤부터 
 - `.env`, `.env.*`(`.env.example` 제외)를 커밋하지 않는다. 비밀값이 든 파일을 `git add` 하지 않는다.
 - 미공개 값을 추정치로 채우지 않는다.
 - PR은 사용자가 요청할 때만 만든다. 개발 브랜치는 `claude/zen-rubin-9xg5xg`.
+
+## 10. 개발용 에이전트 (`.claude/agents/`)
+
+최상위 에이전트 `lead`가 요청을 나눠 하위 에이전트에게 위임하고 결과를 취합한다.
+
+| 에이전트 | 역할 | 도구 |
+|---|---|---|
+| `lead` | 총괄: 작업 분해·위임·취합·보고 | Agent(하위 5개), 읽기, Bash |
+| `frontend` | `web/` Vue·SCSS·라우터·차트 | 읽기·수정·Bash |
+| `backend` | `server/src/` Express API·타입 | 읽기·수정·Bash |
+| `data` | `server/data/*.json` 값 입력, 출처·기준일 점검 | 읽기·수정·Bash·WebSearch |
+| `tester` | Jest 테스트 작성, lint·typecheck·build 검증 | 읽기·수정·Bash |
+| `reviewer` | CLAUDE.md 규칙 점검 (**읽기 전용**) | 읽기·Bash |
+
+- 총괄로 실행: `claude --agent lead` (또는 대화에서 "lead 에이전트로 처리해줘"). 하위 에이전트는 서로 직접 호출하지 않고 항상 `lead`를 거친다.
+- 하위 에이전트는 대화 내용을 보지 못하므로 위임할 때 목표·파일 경로·규칙·완료 기준을 프롬프트에 적는다.
+- 에이전트 규칙을 바꿀 때는 이 파일과 `.claude/agents/*.md`를 함께 고친다.
