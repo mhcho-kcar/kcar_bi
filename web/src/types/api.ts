@@ -65,3 +65,41 @@ export interface Derived {
   reason?: string
   inputs: DerivedInput[]
 }
+
+export type SourceStatus = 'unverified' | 'verified' | 'paused'
+export type TosStatus = 'allowed' | 'restricted' | 'unknown' | 'forbidden'
+
+/** 소스 레지스트리 항목(API 응답). autoCollect 는 서버가 규칙으로 계산한다. */
+export interface SourceEntry {
+  id: string
+  name: string
+  tier: 1 | 2 | 3 | 4
+  kind: 'api' | 'file' | 'web' | 'news' | 'manual'
+  url: string | null
+  status: SourceStatus
+  tosStatus: TosStatus
+  robotsCheckedAt: string | null
+  /** verified + tosStatus allowed + robotsCheckedAt 있음 일 때만 true (서버 계산) */
+  autoCollect: boolean
+  note?: string
+  auditDoc?: string | null
+}
+
+export type RunType = 'daily' | 'weekly' | 'monthly' | 'adhoc'
+export type RunStatus = 'created' | 'collecting' | 'processing' | 'completed' | 'completed_with_warnings' | 'failed'
+
+export interface RunError {
+  /** 접두: NET_ RATE_ ACCESS_ PARSE_ VALID_ LLM_ BUDGET_ INFRA_ */
+  code: string
+  message: string
+}
+
+export interface RunEntry {
+  id: string
+  type: RunType
+  status: RunStatus
+  startedAt: string
+  finishedAt: string | null
+  summary: string
+  errors: RunError[]
+}

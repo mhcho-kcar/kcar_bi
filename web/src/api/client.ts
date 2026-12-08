@@ -1,4 +1,4 @@
-import type { Company, Derived, Metric, Observation, TimelineItem } from '@/types/api'
+import type { Company, Derived, Metric, Observation, RunEntry, SourceEntry, TimelineItem } from '@/types/api'
 
 async function get<T>(path: string, params: Record<string, string | undefined> = {}): Promise<T> {
   const qs = new URLSearchParams()
@@ -17,5 +17,7 @@ export const api = {
   observations: (p: { metric?: string; company?: string; period?: string } = {}) =>
     get<Observation[]>('/observations', p),
   derived: (p: { kind?: string; company?: string } = {}) => get<Derived[]>('/derived', p),
+  sources: (p: { status?: string; tier?: string } = {}) => get<SourceEntry[]>('/sources', p),
+  runs: () => get<RunEntry[]>('/runs'),
   timeline: (p: { company?: string; category?: string } = {}) => get<TimelineItem[]>('/timeline', p),
 }

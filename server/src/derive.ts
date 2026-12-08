@@ -55,3 +55,8 @@ export function computeDerived(obs: Observation[]): Derived[] {
   }
   return out
 }
+
+/** 자동 수집 가능 여부: verified + tos allowed + robots 확인일 있음. JSON 값은 믿지 않는다. */
+export function computeAutoCollect(s: { status: string; tosStatus: string; robotsCheckedAt: string | null }): boolean {
+  return s.status === 'verified' && s.tosStatus === 'allowed' && !!s.robotsCheckedAt
+}

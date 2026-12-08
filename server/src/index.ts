@@ -1,6 +1,6 @@
 import express from 'express'
-import { getCompanies, getMetrics, getObservations, getTimeline } from './data.js'
-import { computeDerived } from './derive.js'
+import { getCompanies, getMetrics, getObservations, getRuns, getSources, getTimeline } from './data.js'
+import { computeAutoCollect, computeDerived } from './derive.js'
 
 const app = express()
 const port = Number(process.env.PORT ?? 3000)
@@ -49,6 +49,20 @@ app.get('/api/timeline', (req, res) => {
     )
     .sort((a, b) => b.date.localeCompare(a.date))
   res.json(rows)
+})
+
+// ?status=verified&tier=1  (모두 선택). autoCollect 는 서버 계산.
+app.get('/api/sources', (req, res) => {
+  const { status, tier } = req.query
+  const rows = getSources()
+    .filter((s) => (typeof status !== 'string' || s.status === status) && (typeof tier !== 'string' || String(s.tier) === tier))
+    .map((s) => ({ ...s, autoCollect: computeAutoCollect(s) }))
+  res.json(rows)
+})
+
+// 수집 이력. 최신순.
+app.get('/api/runs', (_req, res) => {
+  res.json(getRuns().sort((a, b) => b.startedAt.localeCompare(a.startedAt)))
 })
 
 app.use('/api', (_req, res) => {

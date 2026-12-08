@@ -305,7 +305,8 @@ server/
   src/index.ts           라우트     src/derive.ts  파생 지표(계산은 여기만)
   src/data.ts            JSON 로더  src/types.ts
   data/                  companies · metrics · observations · timeline  (.json)
-  data/sources.json      [예정] 소스 레지스트리(상태·약관·robots 확인일)
+  data/sources.json      [현재] 소스 레지스트리 27건(전부 unverified, 약관 미확인)
+  data/runs.json         [현재] 수집 실행 이력(현재 빈 배열)
   data/definitions.json  [예정] 지표 정의
 scripts/collect/         [예정] 허용된 소스의 수집 스크립트(data 에이전트 전담)
 scripts/reprocess/       [예정]
@@ -365,8 +366,8 @@ reports/                 [예정] 생성된 보고서
 | `GET /api/observations?metric&company&period` | 수치 | 현재 |
 | `GET /api/derived?kind&company` | 서버 계산(YoY·영업이익률), 근거 입력 포함 | 현재 |
 | `GET /api/timeline?company&category` | 뉴스·변경(최신순) | 현재 |
-| `GET /api/sources` | 소스 레지스트리·최근 수집 상태 | 예정 |
-| `GET /api/runs` | 수집 이력·로그 | 예정 |
+| `GET /api/sources?status&tier` | 소스 레지스트리. `autoCollect`는 서버가 `status=verified ∧ tosStatus=allowed ∧ robotsCheckedAt 존재`일 때만 true로 계산(JSON 값은 무시) | 현재 |
+| `GET /api/runs` | 수집 이력(최신순). 현재는 수집 실행 이력이 없어 빈 배열 | 현재 |
 | `GET /api/matrix` | 기업×기능 비교 매트릭스 | 예정(Phase 2) |
 | `GET /api/proposals` | 기획 제안(읽기 전용; 상태 변경은 사람) | 예정(Phase 3) |
 
@@ -536,10 +537,10 @@ reports/                 [예정] 생성된 보고서
 | 영역 | 상태 |
 |---|---|
 | 화면 | `/compare`(기업 비교 표) · `/dashboard`(막대·추이·YoY·영업이익률·시장 5종) · `/timeline`(뉴스 카드 9건) |
-| API | health·companies·metrics·observations·derived·timeline |
+| API | health·companies·metrics·observations·derived·timeline·sources·runs |
 | 데이터 | 실제 입력: 케이카 매출·영업이익(2022·2024·2025), 엔카 2024회계연도, 헤이딜러 2025(별도), 시장 거래량 2종, 뉴스 9건. **그 외는 미공개 `null`**. 이용자 수·매물 수는 샘플 |
 | 에이전트 | lead·data·frontend·backend·tester·reviewer 정의 완료 |
-| 미구현 | Jest 설정, 소스 레지스트리, 데이터 계약 확장, 홈·보고서·소스·자동화 화면, 수집 스크립트, 스케줄러 |
+| 미구현 | Jest 설정, 데이터 계약 확장(WP-D2), 홈·보고서·소스·자동화 화면, 수집 스크립트, 스케줄러 |
 
 ### 11.1 다음 작업 제안 순서
 1. WP-F0·B0·D1(공통 기반)  2. Jest 설정 + `derive.ts`·표시 규칙 테스트  3. WP-D2(데이터 계약 확장)  4. WP-F1·F2·F3·F4·F6 병렬  5. 일간 보고서(수동) WP-F5.
@@ -556,4 +557,5 @@ reports/                 [예정] 생성된 보고서
 | 버전 | 날짜 | 내용 |
 |---|---|---|
 | v0.1.x | 2026-12-08 | (폐기) Python·PostgreSQL·FastAPI 기반 초안. git 이력에 보존 |
+| v0.2.1 | 2026-12-08 | `design` 에이전트 추가(디자인 토큰·Figma 명세), `GET /api/sources`·`/api/runs`와 소스 레지스트리(WP-B0·WP-D1) 완료 반영 |
 | **v0.2.0** | 2026-12-08 | **전면 재작성**: 기술 스택을 Vue·TypeScript·SCSS·ESLint·Jest + Node(Express)·JSON으로 변경, API 키·DB 없이 가능한 범위로 재정의, 11개 에이전트 후보를 개발용 6개+런타임 역할로 재편, 데이터 수집을 `data` 에이전트 전담으로 명시, 프론트 작업 패키지(WP) 추가, 현재 구현과 목표 메타데이터의 격차를 명시 |
