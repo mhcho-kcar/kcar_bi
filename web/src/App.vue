@@ -1,66 +1,77 @@
 <script setup lang="ts">
-import { RouterLink, RouterView } from 'vue-router'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { RouterView, useRoute } from 'vue-router'
 import SampleBanner from '@/components/SampleBanner.vue'
+import AppSidebar from '@/components/layout/AppSidebar.vue'
+import AppTopBar from '@/components/layout/AppTopBar.vue'
+
+const route = useRoute()
+const collapsed = ref(false)
+const menuOpen = ref(false)
+const title = computed(() => (typeof route.meta.title === 'string' ? route.meta.title : ''))
+
+watch(() => route.path, () => (menuOpen.value = false))
+
+function onKeydown(e: KeyboardEvent) {
+  if (e.key === 'Escape') menuOpen.value = false
+}
+onMounted(() => window.addEventListener('keydown', onKeydown))
+onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 </script>
 
 <template>
-  <header class="app-header">
-    <div class="inner">
-      <strong class="brand">케이카 경쟁사 분석</strong>
-      <nav>
-        <RouterLink to="/compare">기업 비교</RouterLink>
-        <RouterLink to="/dashboard">차트 대시보드</RouterLink>
-        <RouterLink to="/timeline">뉴스·변경 타임라인</RouterLink>
-      </nav>
-    </div>
-  </header>
-  <SampleBanner />
-  <main class="app-main">
-    <RouterView />
-  </main>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <div id="app-sidebar">
+    <AppSidebar :collapsed="collapsed" :open="menuOpen" @navigate="menuOpen = false" />
+  </div>
+  <div v-if="menuOpen" class="scrim" aria-hidden="true" @click="menuOpen = false" />
+  <div class="shell" :class="{ 'is-collapsed': collapsed }">
+    <AppTopBar
+      :title="title"
+      :collapsed="collapsed"
+      :menu-open="menuOpen"
+      @toggle-sidebar="collapsed = !collapsed"
+      @toggle-menu="menuOpen = !menuOpen"
+    />
+    <SampleBanner />
+    <main id="main" class="app-main" tabindex="-1">
+      <RouterView />
+    </main>
+  </div>
 </template>
 
 <style scoped lang="scss">
 @use '@/styles/tokens' as *;
 
-.app-header {
+.skip-link {
+  position: absolute;
+  left: $space-2;
+  top: -100px;
+  z-index: $z-tooltip;
+  padding: $space-2 $space-3;
   background: $color-bg-surface;
-  border-bottom: 1px solid $color-border-default;
+  border-radius: $radius-md;
 
-  .inner {
-    display: flex;
-    align-items: center;
-    gap: $space-8;
-    max-width: $content-width;
-    margin: 0 auto;
-    padding: 0 $space-4;
-    height: $header-height;
-  }
+  &:focus { top: $space-2; }
+}
 
-  .brand {
-    font-size: $font-size-h3;
-  }
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: $z-sidebar - 1;
+  background: $color-bg-overlay;
 
-  nav {
-    display: flex;
-    gap: $space-5;
+  @include up($breakpoint-lg) { display: none; }
+}
 
-    a {
-      color: $color-text-muted;
-      text-decoration: none;
-      padding: 18px 0;
-      border-bottom: 2px solid transparent;
+.shell {
+  min-height: 100vh;
 
-      &:hover {
-        color: $color-text-default;
-      }
+  @include up($breakpoint-lg) {
+    margin-left: $sidebar-width;
+    transition: margin-left $duration-base $easing-standard;
 
-      &.router-link-active {
-        color: $color-text-default;
-        border-bottom-color: $color-action-primary;
-        font-weight: $font-weight-semibold;
-      }
-    }
+    &.is-collapsed { margin-left: $sidebar-width-collapsed; }
   }
 }
 
@@ -68,5 +79,7 @@ import SampleBanner from '@/components/SampleBanner.vue'
   max-width: $content-width;
   margin: 0 auto;
   padding: $space-6 $space-4 $space-12;
+
+  &:focus { outline: none; }
 }
 </style>

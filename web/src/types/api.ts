@@ -1,5 +1,5 @@
 // server/src/types.ts 와 같은 모양. 서버 응답 타입을 바꾸면 여기도 같이 고친다.
-export type DataNature = 'official' | 'third_party' | 'estimate' | 'sample'
+export type DataNature = 'official' | 'third_party' | 'observed' | 'estimate' | 'sample'
 
 export interface Company {
   id: string

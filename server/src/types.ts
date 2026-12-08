@@ -1,5 +1,5 @@
 /** 데이터 성격. sample = 화면 확인용 임시 값(실제 수치 아님) */
-export type DataNature = 'official' | 'third_party' | 'estimate' | 'sample'
+export type DataNature = 'official' | 'third_party' | 'observed' | 'estimate' | 'sample'
 
 export interface Company {
   id: string

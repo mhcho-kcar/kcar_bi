@@ -3,6 +3,7 @@ import type { DataNature } from '@/types/api'
 export const NATURE_LABEL: Record<DataNature, string> = {
   official: '공식',
   third_party: '외부 자료',
+  observed: '관측',
   estimate: '추정',
   sample: '샘플',
 }
