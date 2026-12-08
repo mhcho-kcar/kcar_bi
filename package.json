@@ -7,7 +7,8 @@
     "dev": "concurrently -k -n server,web -c blue,green \"npm:dev -w server\" \"npm:dev -w web\"",
     "build": "npm run build -w web && npm run build -w server",
     "lint": "npm run lint -w web && npm run lint -w server",
-    "typecheck": "npm run typecheck -w web && npm run typecheck -w server"
+    "typecheck": "npm run typecheck -w web && npm run typecheck -w server",
+    "test": "npm test -w web && npm test -w server"
   },
   "devDependencies": {
     "concurrently": "^9.0.0"

@@ -5,6 +5,8 @@ import vueParser from 'vue-eslint-parser'
 
 export default tseslint.config(
   { ignores: ['dist', 'node_modules'] },
+  // Jest 설정 파일은 CommonJS(.cjs)라 module 전역이 필요하다
+  { files: ['**/*.cjs'], languageOptions: { sourceType: 'commonjs', globals: { module: 'writable' } } },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   ...pluginVue.configs['flat/recommended'],

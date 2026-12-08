@@ -17,7 +17,7 @@
 | 스타일 | **SCSS** (`web/src/styles/_variables.scss` 변수 사용, 컴포넌트는 `<style scoped lang="scss">`) | 색·간격은 변수로, 값을 직접 쓰지 않는다 |
 | 린트 | **ESLint 9** (flat config, typescript-eslint, eslint-plugin-vue) | 오류 0 유지. 포매터(Prettier)는 아직 미도입 |
 | 백엔드 (`server/`) | Node 20+ , Express 5, **TypeScript** (`tsx`로 실행) | DB 없음. `server/data/*.json`을 읽어 제공 |
-| 테스트 | **Jest + Testing Library** (Vue는 `@testing-library/vue`) | **아직 설치 전.** 처음 테스트를 추가할 때 `web/`, `server/`에 설정을 같이 만든다 (§4, §7) |
+| 테스트 | **Jest + Testing Library** (Vue는 `@testing-library/vue`) | 설정: `web/jest.config.cjs`(jsdom, `@vue/vue3-jest`, ts-jest), `server/jest.config.cjs`(`@swc/jest`). 테스트는 대상 옆 `*.test.ts` (§4, §7) |
 | 패키지 | npm workspaces (루트 `package.json`) | 의존성 추가는 해당 워크스페이스에: `npm i <pkg> -w web` |
 
 새 라이브러리를 추가하기 전에는 정말 필요한지 먼저 확인한다. 파이썬·DB·Docker는 쓰지 않는다.
@@ -48,7 +48,7 @@ npm run dev          # 프론트(5173) + 백엔드(3000) 동시 실행
 npm run lint         # ESLint (web + server)
 npm run typecheck    # vue-tsc + tsc
 npm run build        # 프론트 빌드 + 서버 타입 검사
-npm test             # Jest (예정 — 테스트 설정을 추가한 뒤부터 사용)
+npm test             # Jest (web → server 순서). 워크스페이스별: npm test -w web / -w server
 ```
 
 작업을 끝내고 보고하기 전에 `npm run lint`, `npm run typecheck`, `npm run build`(테스트가 있으면 `npm test`도)를 실행하고 결과를 그대로 알린다. 화면을 바꿨다면 `npm run dev`로 띄워서 눈으로 확인한다.
