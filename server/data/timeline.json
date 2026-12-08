@@ -1,67 +1,119 @@
 [
   {
-    "id": "t1",
+    "id": "n001",
     "companyId": "kcar",
-    "date": "2026-12-01",
-    "category": "news",
-    "title": "[샘플] 뉴스 제목 예시",
-    "summary": "화면 확인용 샘플입니다. 실제 뉴스가 아닙니다.",
+    "date": "2026-05-27",
+    "category": "service_change",
+    "title": "케이카 '안심 직거래' 서비스 출시…중고차 개인 간 거래 중개",
+    "summary": "케이카가 개인 간(C2C) 중고차 거래를 중개하는 '안심 직거래' 서비스를 출시했다는 보도. 차량 진단, 명의이전, 안전송금 등을 지원한다고 전해졌다.",
     "source": {
-      "name": "샘플",
-      "url": null
+      "name": "뉴스1",
+      "url": "https://www.news1.kr/industry/auto-industry/6178517"
     },
-    "nature": "sample"
+    "nature": "third_party"
   },
   {
-    "id": "t2",
+    "id": "n002",
+    "companyId": "kcar",
+    "date": "2026-04-01",
+    "category": "news",
+    "title": "KG, 케이카 인수…제조·유통·플랫폼 잇는 '모빌리티 밸류체인' 완성",
+    "summary": "KG그룹이 케이카 인수 계약을 체결했고 이를 4월 1일 공개했다는 보도. 인수 구조와 금액은 매체별로 서술이 달라 확인이 필요하다.",
+    "source": {
+      "name": "다음뉴스",
+      "url": "https://v.daum.net/v/20260401083326200"
+    },
+    "nature": "third_party"
+  },
+  {
+    "id": "n003",
     "companyId": "encar",
-    "date": "2026-11-20",
+    "date": "2026-12-01",
     "category": "service_change",
-    "title": "[샘플] 서비스 변경 예시",
-    "summary": "화면 확인용 샘플입니다. 실제 변경 내역이 아닙니다.",
+    "title": "“보험 처리 이력 없는 차 찾아줘”…엔카, AI가 3초 만에 중고차 추천",
+    "summary": "엔카가 '내 차 추천 AI'에 보험 처리 이력·소유자 변경 이력 조건 검색을 추가했다는 보도. 이용 지표는 회사 발표 기준이다.",
     "source": {
-      "name": "샘플",
-      "url": null
+      "name": "헤럴드경제",
+      "url": "https://biz.heraldcorp.com/article/10954843"
     },
-    "nature": "sample"
+    "nature": "third_party"
   },
   {
-    "id": "t3",
-    "companyId": "kbchachacha",
-    "date": "2026-11-05",
-    "category": "disclosure",
-    "title": "[샘플] 공시 예시",
-    "summary": "화면 확인용 샘플입니다. 실제 공시가 아닙니다.",
-    "source": {
-      "name": "샘플",
-      "url": null
-    },
-    "nature": "sample"
-  },
-  {
-    "id": "t4",
-    "companyId": "heydealer",
-    "date": "2026-10-18",
+    "id": "n004",
+    "companyId": "encar",
+    "date": "2026-04-06",
     "category": "news",
-    "title": "[샘플] 뉴스 제목 예시 2",
-    "summary": "화면 확인용 샘플입니다. 실제 뉴스가 아닙니다.",
+    "title": "SK스피드메이트-엔카 ‘맞손’…중고차 진단부터 관리까지",
+    "summary": "엔카와 SK스피드메이트가 중고차 진단 고도화와 정비·보증 프로그램 공동 개발을 위한 업무협약을 맺었다는 보도.",
     "source": {
-      "name": "샘플",
-      "url": null
+      "name": "헤럴드경제",
+      "url": "https://www.heraldk.com/article/2026040616244144826"
     },
-    "nature": "sample"
+    "nature": "third_party"
   },
   {
-    "id": "t5",
-    "companyId": "daangn_car",
-    "date": "2026-10-02",
+    "id": "n005",
+    "companyId": "kbchachacha",
+    "date": "2026-11-24",
     "category": "service_change",
-    "title": "[샘플] 서비스 변경 예시 2",
-    "summary": "화면 확인용 샘플입니다. 실제 변경 내역이 아닙니다.",
+    "title": "KB캐피탈, KB차차차에 전자계약·안심결제 서비스 도입",
+    "summary": "KB캐피탈이 KB차차차에 전자계약, 안심결제, 온라인 명의이전을 도입했다는 보도(제목과 검색 결과 요약 범위 확인, 기사 원문은 읽지 못함).",
     "source": {
-      "name": "샘플",
-      "url": null
+      "name": "파이낸셜뉴스",
+      "url": "https://www.fnnews.com/news/202611241809511551"
     },
-    "nature": "sample"
+    "nature": "third_party"
+  },
+  {
+    "id": "n006",
+    "companyId": "kbchachacha",
+    "date": "2026-10-22",
+    "category": "service_change",
+    "title": "KB Capital launches used-car rental product for near-new vehicles",
+    "summary": "KB캐피탈이 KB차차차에서 출고 1년 이내 차량 대상 중고차 렌트 상품('KB 안심 중고 렌트')을 출시했다는 영문 보도. 날짜는 검색 결과 기준.",
+    "source": {
+      "name": "The Herald Business",
+      "url": "https://biz.heraldcorp.com/article/10911724"
+    },
+    "nature": "third_party"
+  },
+  {
+    "id": "n007",
+    "companyId": "heydealer",
+    "date": "2026-05-27",
+    "category": "news",
+    "title": "헤이딜러, AI 차량진단 특허 등록…국내 최초 열화상 스캔 사용",
+    "summary": "헤이딜러가 열화상 스캔 데이터를 AI로 분석하는 차량 진단 기술의 특허를 등록했다고 발표했다는 보도. '국내 최초'는 회사 측 주장이다.",
+    "source": {
+      "name": "뉴스1",
+      "url": "https://www.news1.kr/industry/auto-industry/6179045"
+    },
+    "nature": "third_party"
+  },
+  {
+    "id": "n008",
+    "companyId": "daangn_car",
+    "date": "2026-10-29",
+    "category": "service_change",
+    "title": "\"48시간 미수락 시 환불\"…당근중고차, 계약금 '안심송금' 도입",
+    "summary": "당근중고차가 개인 직거래 매물의 계약금을 안심송금으로 보내는 기능을 도입했다는 보도. 판매자가 48시간 내 수락하지 않으면 환불되는 구조다. 날짜는 기사 URL 기준.",
+    "source": {
+      "name": "디지털데일리",
+      "url": "https://www.ddaily.co.kr/page/view/2026102911563057071"
+    },
+    "nature": "third_party"
+  },
+  {
+    "id": "n009",
+    "companyId": "daangn_car",
+    "date": "2026-07-14",
+    "category": "news",
+    "title": "2026년 상반기 거래 데이터 분석",
+    "summary": "당근중고차의 2026년 상반기 거래 데이터 분석 결과가 7월 14일 보도됐다. 평균 거래가 상승과 등록 매물 증가가 언급됐다(제목은 검색 결과 표기, 원문은 읽지 못함).",
+    "source": {
+      "name": "아시아경제",
+      "url": "https://view.asiae.co.kr/article/2026071409293180467"
+    },
+    "nature": "third_party"
   }
 ]
